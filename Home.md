@@ -14,12 +14,13 @@ Queue clients are also Emcee processes, they schedule _jobs_ tests to execute, p
 
 You will need:
 
-- *Build artifacts*: you can generate ones using `xcodebuild build-for-testing`, `buck build` or any other way
-- *Integrate with Runtime Dumper*: this allows you and Emcee to query `xctest` bundle for all available tests in it
-- *HTTP server to store build artifacts*: Emcee is a distributed system — a set of machines require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place
-- *Test Arg File*: a JSON file that describes a job, or a test plan
-- *SSH*: Emcee uses SSH to run itself on remote machines
-- *Computers*: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
+- **Build artifacts**: you can generate ones using `xcodebuild build-for-testing`, `buck build` or any other way
+- **Integrate with Runtime Dumper**: this allows you and Emcee to query `xctest` bundle for all available tests in it
+- **HTTP server to store build artifacts**: Emcee is a distributed system — a set of machines require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place
+- [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
+- **SSH**: Emcee uses SSH to run itself on remote machines
+- **Set host names**: Emcee uses `hostname` to identify local host name
+- **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
 
 # Glossary
 
