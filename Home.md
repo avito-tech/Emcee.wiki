@@ -6,7 +6,7 @@ Emcee allows you to run iOS tests on multiple machines.
 
 Emcee starts a daemon on a dedicated machine, it behaves like a _shared queue server_, or simply _queue_. Queue then starts daemons on all worker machines, let's call them the _workers_.
 
-Workers use REST API to talk to the queue. They fetch buckets, perform them and return back the test results.
+Workers use REST API to talk to the queue. They fetch buckets, run tests and return back the test results.
 
 Queue clients are also Emcee processes, they schedule _jobs_ tests to execute, poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build).
 
