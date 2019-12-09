@@ -1,6 +1,6 @@
 # What is Emcee?
 
-Emcee allows you to run iOS tests on multiple machines.
+Emcee allows you to run iOS tests on multiple machines. "Emcee" means [master of ceremonies](https://www.synonym.com/synonyms/emcee).
 
 # How does it work?
 
