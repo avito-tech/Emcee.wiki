@@ -26,5 +26,5 @@ You will need:
 
 - *Queue* - `EmceeQueue` process that provides jobs to the workers and load-balances them
 - *Worker* - `EmceeWorker` process that manages simulators on a local machine and runs tests
-- *Test arg file* - a file that describes a single test plan, what tests to execute and what build artifacts to use
+- [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File) - a file that describes a single test plan, what tests to execute and what build artifacts to use
 - *Build artifacts* - build results
