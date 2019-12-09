@@ -133,10 +133,11 @@ Example below tells Emcee to create 2 distinct Junit reports: one for tests exec
 ```json
 {
 	"entries": [{
-		"testsToRun": [],
+		"testsToRun": [
+			{"predicateType": "allProvidedByRuntimeDump"}
+		],
 		"testDestination": {
-			"deviceType": "iPhone 7",
-			"runtime": "11.3"
+			"deviceType": "iPhone 7", "runtime": "11.3"
 		},
 		"numberOfRetries": 5,
 		"environment": {
