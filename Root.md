@@ -1,0 +1,29 @@
+# What is Emcee?
+
+Emcee allows you to run iOS tests on multiple machines.
+
+# How does it work?
+
+Emcee starts a daemon on a dedicated machine, it behaves like a _shared queue server_, or simply _queue_. Queue then starts daemons on all worker machines, let's call them the _workers_.
+
+Workers use REST API to talk to the queue. They fetch buckets, perform them and return back the test results.
+
+Queue clients are also Emcee processes, they schedule _jobs_ tests to execute, poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build).
+
+# How to start using Emcee
+
+You will need:
+
+- *Build artifacts*: you can generate ones using `xcodebuild build-for-testing`, `buck build` or any other way
+- *Integrate with Runtime Dumper*: this allows you and Emcee to query `xctest` bundle for all available tests in it
+- *HTTP server to store build artifacts*: Emcee is a distributed system — a set of machines require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place
+- *Test Arg File*: a JSON file that describes a job, or a test plan
+- *SSH*: Emcee uses SSH to run itself on remote machines
+- *Computers*: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
+
+# Glossary
+
+- *Queue* - `EmceeQueue` process that provides jobs to the workers and load-balances them
+- *Worker* - `EmceeWorker` process that manages simulators on a local machine and runs tests
+- *Test arg file* - a file that describes a single test plan, what tests to execute and what build artifacts to use
+- *Build artifacts* - build results
