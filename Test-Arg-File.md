@@ -19,13 +19,26 @@ Each entry describe test bundle and tests that you'd like to execute. The fields
 
 ### `buildArtifacts`
 
-This is an object which describes build artifacts. Its content depends on type of tests you want to execute. the fields are:
+This is an object which describes build artifacts. Its content depends on type of tests you want to execute, you can [read more here](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts). 
 
-- `appBundle`: the location of a ZIP file with application bundle (`.app`). This is optional field, you don't need it if you want to execute Logic tests
+The fields are:
 
-- `runner`: the location of a ZIP file with `XCTRunner` app (e.g. `TargetName-Runner.app`). This is optional field, it is required only when you want to run UI tests.
+- `appBundle`: the location of a ZIP file with application bundle (`.app`). This is *optional* field, you don't need it if you want to execute Logic tests
 
-- `xcTestBundle`: the location of a ZIP file with `xctest` bundle. This is required field for all types of tests.
+- `runner`: the location of a ZIP file with `XCTRunner` app (e.g. `TargetName-Runner.app`). This is *optional* field, it is required only when you want to run UI tests.
+
+- `xcTestBundle`: the description of test bundle. This is *required* field for all types of tests. You must set an object with the following structure to this field:
+
+```json
+{
+    "xcTestBundle": {
+        "runtimeDumpKind": "appTest OR logicTest",
+        "location": "http://host/file.zip#path/to/TestBundle.xctest"
+    }
+}
+```
+
+  When you specify `runtimeDumpKind` as `logicTest`, the runtime dump will be ran in logic test mode. This is fast as it does not require iOS Simulator environment to be present. If your entry point has access to UIKit or any other technology that requires iOS Simulator environment, you must specify `appTest` in `runtimeDumpKind` field. This will boot iOS Simulator in order to perform runtime dump.
 
 - `additionalApplicationBundles`: this is an array of all possible apps your tests may refer to. This is required field for all types of tests, and if your tests do not deal with other apps, simply pass empty array here (`[]`). Otherwise, if your Xcode project has multiple buildable apps, and if your tests require them to be launched during test execution, you must pass here locations to ZIP archive for each required app. This field is quite similar to `appBundle`, it kind of extends it to support multiple apps.
 
