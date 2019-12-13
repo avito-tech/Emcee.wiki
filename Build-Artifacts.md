@@ -24,4 +24,8 @@ Note that in this case Xcode won't create `XCTRunner.app` app for you.
 
 # Logic Tests
 
-This test environment does not require a hosting app. Tests are being ran under `xctest` process environment. Usually things like CocoaPods dev pods can be tested in logic test mode.
+This test environment does not require a hosting app. Tests are being ran under `xctest` process environment. Usually things like CocoaPods dev pods can be tested in logic test mode. 
+
+ The required artifacts are:
+
+- `xctest` bundle - usually it is located inside your Derived Data folder.
