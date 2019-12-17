@@ -28,3 +28,5 @@ You will need:
 - *Worker* - `EmceeWorker` process that manages simulators on a local machine and runs tests
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File) - a file that describes a single test plan, what tests to execute and what build artifacts to use
 - *Build artifacts* - build results
+- *Test destination* - a description of device which will run test. Emcee currently supports only iOS Simulators, so test destination is a pair of iOS version and simulator type, e.g. iPhone X iOS 11.3.
+- *Destination* - a single machine on which Emcee will deploy itself and spawn a worker process; destination is a machine with a worker Emcee process.
