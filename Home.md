@@ -21,6 +21,7 @@ You will need:
 - **SSH**: Emcee uses SSH to run itself on remote machines
 - [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names): Emcee uses `hostname` to identify local host name
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
+- [**Queue Server Destination File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Destination): a JSON file that describes where to start a shared queue as well as where to look for already running shared queue instance
 - **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
 
 To run test invoke:
