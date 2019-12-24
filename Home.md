@@ -45,4 +45,4 @@ $ Emcee runTestsOnRemoteQueue \
 - [*Deployment destination*](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination) - a single machine on which Emcee will deploy itself and spawn a worker or shared queue process; destination is a machine with an Emcee process.
 - *Destination configuration* - a specific configuration for a destination. You may allocate more simulators on a more powerful machines and less simulators on less powerful machines.
 - *Termination policy* - defines under what conditions Emcee queue will terminate itself. This is useful if you update Emcee: unused queues will eventually die.
-- *Queue server configuration*, or *Queue server run configuration* - a set of settings that are applied to a newly started queue server. These settings are unchangeable after queue starts.
+- [*Queue server configuration*](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration), or *Queue server run configuration* - a set of settings that are applied to a newly started queue server. These settings are unchangeable after queue starts.
