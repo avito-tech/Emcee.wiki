@@ -42,7 +42,7 @@ $ Emcee runTestsOnRemoteQueue \
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File) - a file that describes a single test plan, what tests to execute and what build artifacts to use
 - *Build artifacts* - build results
 - *Test destination* - a description of device which will run test. Emcee currently supports only iOS Simulators, so test destination is a pair of iOS version and simulator type, e.g. iPhone X iOS 11.3.
-- *Deployment destination* - a single machine on which Emcee will deploy itself and spawn a worker process; destination is a machine with a worker Emcee process.
+- [*Deployment destination*](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination) - a single machine on which Emcee will deploy itself and spawn a worker or shared queue process; destination is a machine with an Emcee process.
 - *Destination configuration* - a specific configuration for a destination. You may allocate more simulators on a more powerful machines and less simulators on less powerful machines.
 - *Termination policy* - defines under what conditions Emcee queue will terminate itself. This is useful if you update Emcee: unused queues will eventually die.
 - *Queue server configuration*, or *Queue server run configuration* - a set of settings that are applied to a newly started queue server. These settings are unchangeable after queue starts.
