@@ -20,7 +20,19 @@ You will need:
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
 - **SSH**: Emcee uses SSH to run itself on remote machines
 - [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names): Emcee uses `hostname` to identify local host name
+- [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
+
+To run test invoke:
+
+```shell
+$ Emcee runTestsOnRemoteQueue \ 
+      --queue-server-destination shared_queue_deployment_destinations.json \
+      --queue-server-run-configuration-location http://example.com/queue_config.zip#config.json \
+      --run-id UUID_OF_JOB \
+      --test-arg-file /path/to/testargfile.json \
+      --temp-folder /path/to/temp_folder
+```
 
 # Glossary
 
