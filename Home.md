@@ -40,7 +40,7 @@ $ Emcee runTestsOnRemoteQueue \
 - *Queue* - `EmceeQueue` process that provides jobs to the workers and load-balances them
 - *Worker* - `EmceeWorker` process that manages simulators on a local machine and runs tests
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File) - a file that describes a single test plan, what tests to execute and what build artifacts to use
-- *Build artifacts* - build results
+- [*Build artifacts*](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts) - build results
 - *Test destination* - a description of device which will run test. Emcee currently supports only iOS Simulators, so test destination is a pair of iOS version and simulator type, e.g. iPhone X iOS 11.3.
 - [*Deployment destination*](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination) - a single machine on which Emcee will deploy itself and spawn a worker or shared queue process; destination is a machine with an Emcee process.
 - *Destination configuration* - a specific configuration for a destination. You may allocate more simulators on a more powerful machines and less simulators on less powerful machines.
