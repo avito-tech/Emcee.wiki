@@ -14,9 +14,9 @@ Depending on your xctest source code you may be able to execute runtime dump in 
 
 The runtime dump type is defined by build artifacts [`xcTestBundle` key](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File#buildartifacts). 
 
-- Runtime dump in logic test mode does not require simulator environment. Usually it is fast to perform. It is advised to attempt to use it first.
+- Runtime dump in *logic test mode* does not require simulator environment. Usually it is fast to perform. It is advised to attempt to use it first.
 
-- Runtime dump in application test mode requires simulator environment. Thus, simulator will be booted in order to launch non-existing test and trigger entry point. This is slower than running logic test mode.
+- Runtime dump in *application test mode* requires simulator environment. Thus, simulator will be booted in order to launch non-existing test and trigger entry point. This is slower than running logic test mode.
 
 If you want to perform logic test runtime dump, but it fails to dump, you may need to convert your xctest bundle to be logic tests bundle.
 
