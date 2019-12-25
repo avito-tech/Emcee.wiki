@@ -24,10 +24,20 @@ If you want to perform logic test runtime dump, but it fails to dump, you may ne
 
 Runtime dump entry point is expected to dump a list of [`RuntimeTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeTestEntry.swift) objects, describing all available tests in test bundle.
 
-# Ready to Use Impl
+# Ready to Use Implementation
 
 Emcee provides a ready to be used sample implementation of the runtime dump. It is available here: 
 
 https://github.com/avito-tech/Emcee/tree/master/Samples/RuntimeDump
 
-You will need to include these source files in your test target and add `NSPrincipalClass` key into your test's `Info.plist` file with `"PrincipalClass"` string value.
+You will need to include these source files in your test target or link against a framework with these files, and add `NSPrincipalClass` key into your test's `Info.plist` file with `"PrincipalClass"` string value.
+
+We advise to create a dynamic framework target with runtime dump and link your test bundle with that framework. You can debug entry point by setting breakpoint in its initializer and triggering any test from Xcode IDE. Debugger should stop at the breakpoint. If it does not stop, check console output for any warnings related to entry point class name.
+
+There is a sample project that demonstrates how to integrate runtime dump feature into logic, application and UI test targets. [It is available here](https://github.com/beefon/EmceeExample).
+
+- Main app does not depend on anything
+
+- All test targets depend on RuntimeDumpSupport target, which is a dynamic framework with entry point
+
+- All test target plists [define `NSPrincipalClass` key](https://github.com/beefon/EmceeExample/blob/master/EmceeSampleApp/EmceeSampleAppTests/Info.plist#L22)
