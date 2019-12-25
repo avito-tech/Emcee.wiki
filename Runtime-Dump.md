@@ -8,7 +8,13 @@ This is a hack, but it feels like the only way to execute iOS simulator code on 
 
 Emcee starts a test bundle with some non-existing test case, so no actual test run will be performed. Test bundle loads its ["entry point"](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingCode/Concepts/CocoaBundles.html#//apple_ref/doc/uid/20001269-BAJCIAHA). Emcee passes an environment variable to a file where runtime dump should be stored. Entry point reads that environment, iterates over all ObjC runtime classes and dumps this list into a given file.
 
-# What to dump?
+# Runtime Dump Types
+
+Depending on your xctest source code you may be able to execute runtime dump in logic test mode or in application test mode. The latter requires you to provide application bundle.
+
+The runtime dump type is defined by build artifacts [`xcTestBundle` key](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File#buildartifacts). 
+
+# What to Dump?
 
 Runtime dump entry point is expected to dump a list of [`RuntimeTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeTestEntry.swift) objects, describing all available tests in test bundle.
 
