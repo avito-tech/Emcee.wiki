@@ -5,19 +5,7 @@ This configuration is described by [QueueServerRunConfiguration.swift](https://g
 ```json
 {
     "analyticsConfiguration": {},
-    "auxiliaryResources": {
-        "plugins": [],
-        "toolResources": {
-            "simulatorControlTool": {
-                "location": "http://example.com/fbsimctl_20191211T234407.zip",
-                "toolType": "fbsimctl"
-            },
-            "testRunnerTool": {
-                "fbxctestLocation": "http://example.com/fbxctest_20191211T234407.zip",
-                "toolType": "fbxctest"
-            }
-        }
-    },
+    "plugins": [],
     "checkAgainTimeInterval": 30,
     "reportAliveInterval": 30,
     "deploymentDestinationConfigurations": [
