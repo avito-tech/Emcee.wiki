@@ -42,6 +42,20 @@ The fields are:
 
 - `additionalApplicationBundles`: this is an array of all possible apps your tests may refer to. This is required field for all types of tests, and if your tests do not deal with other apps, simply pass empty array here (`[]`). Otherwise, if your Xcode project has multiple buildable apps, and if your tests require them to be launched during test execution, you must pass here locations to ZIP archive for each required app. This field is quite similar to `appBundle`, it kind of extends it to support multiple apps.
 
+Below is a complete JSON for build artifacts that can be used to run UI tests:
+
+```json
+{
+    "appBundle": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/MyApp.zip#MyApp.app",
+    "runner": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/MyAppUITests-Runner.zip#MyAppUITests-Runner.app",
+    "xcTestBundle": {
+        "runtimeDumpKind": "logicTest",
+        "location": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/UITests.xctest.zip#UITests.xctest"
+    },
+    "additionalApplicationBundles": []
+}
+```
+
 ### `environment`
 
 Defines test environment variables. Emcee does not read Xcode project or scheme settings, so you'll have to fill this field as needed.
