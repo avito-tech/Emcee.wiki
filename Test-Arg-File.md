@@ -56,6 +56,8 @@ Below is a complete JSON for build artifacts that can be used to run UI tests:
 }
 ```
 
+Note that URLs to ZIP archive contain reference to the underlying files. You can read more about this on [URL Handling page](https://github.com/avito-tech/Emcee/wiki/URL-Handling).
+
 ### `environment`
 
 Defines test environment variables. Emcee does not read Xcode project or scheme settings, so you'll have to fill this field as needed.
