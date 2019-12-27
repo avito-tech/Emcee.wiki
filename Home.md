@@ -16,7 +16,7 @@ You will need:
 
 - [**Build artifacts**](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts): you can generate ones using `xcodebuild build-for-testing`, `buck build` or using any other way
 - [**Integrate Runtime Dump**](https://github.com/avito-tech/Emcee/wiki/Runtime-Dump): this allows you and Emcee to query `xctest` bundle for all available tests in it
-- **HTTP server to store build artifacts**: Emcee is a distributed system — a set of machines require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place
+- **HTTP server to store build artifacts**: Emcee is a distributed system — a set of machines require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place. You will need to upload your artifacts on this web server, so Emcee will be able to fetch them as needed. Also, read about [URL Handling in Emcee](https://github.com/avito-tech/Emcee/wiki/URL-Handling).
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
 - **SSH**: Emcee uses SSH to run itself on remote machines
 - [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names): Emcee uses `hostname` to identify local host name
