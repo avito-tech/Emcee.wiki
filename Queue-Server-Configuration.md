@@ -79,7 +79,9 @@ The following values are supported:
 
 ```json
 {
-    "queueServerTerminationPolicy": {"caseId": "stayAlive"}
+    "queueServerTerminationPolicy": {
+        "caseId": "stayAlive"
+    }
 }
 ```
 
@@ -89,7 +91,10 @@ In this mode, Emcee queue server (and its workers) will not terminate automatica
 
 ```json
 {
-    "queueServerTerminationPolicy": {"caseId": "after", "period": 600}
+    "queueServerTerminationPolicy": {
+        "caseId": "after",
+        "period": 600
+    }
 }
 ```
 
@@ -99,7 +104,10 @@ In this mode, Emcee queue server will stop accepting new jobs after the given pe
 
 ```json
 {
-    "queueServerTerminationPolicy": {"caseId": "afterBeingIdle", "period": 600}
+    "queueServerTerminationPolicy": {
+        "caseId": "afterBeingIdle",
+        "period": 600
+    }
 }
 ```
 
