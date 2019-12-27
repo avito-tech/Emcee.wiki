@@ -61,13 +61,9 @@ This is an array of [Deployment Destination objects](https://github.com/avito-te
 
 ## `deploymentDestinationConfigurations`
 
-These objects describe the capabilities of each worker. Each worker must have its own destination configuration.]
+These objects describe the capabilities of each worker. Each worker must have its own destination configuration.
 
-There are currently two fields:
-
-- `destinationIdentifier`: a deployment destination identifier. [Read more about it here](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination#identifier-string-optional).
-
-- `numberOfSimulators`: how many iOS simulators destination can use to execute tests at the same time.
+[Read more about destination configuration format here.](https://github.com/avito-tech/Emcee/wiki/Destination-Configuration)
 
 ## `queueServerTerminationPolicy`
 
