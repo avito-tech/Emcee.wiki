@@ -23,6 +23,7 @@ You will need:
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - [**Queue Server Destination File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Destination): a JSON file that describes where to start a shared queue as well as where to look for already running shared queue instance
 - **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
+- [**Integrate Emcee with your test environment**](https://github.com/avito-tech/Emcee/wiki/Plugins): do things like record and store video, update test results, et cetera and et cetera. 
 
 To run test invoke:
 
