@@ -4,6 +4,21 @@ Emcee can configure simulator prior running your tests.
 
 This object controls various language and keyboard settings.
 
+- `localeIdentifier` string: defines UI locale
+- `keyboards` array of strings: defines what keyboards are enabled and disabled
+- `passcodeKeyboards` array of strings: defines what passcode keyboards are enabled and disabled
+- `languages` array of strings: defines UI language and fallback languages order
+- `addingEmojiKeybordHandled` bool: defines if emoji UI alert will appear or not
+- `enableKeyboardExpansion` bool: defines if keyboard is available
+- `didShowInternationalInfoAlert` bool: defines if international info alert will appear or not
+
+# Watchdog Settings
+
+This object controls iOS watchdog settings. Watchdog service monitors your app behavior and terminates it if it does not start in time (20 seconds by default).
+
+- `bundleIds` array of strings: array of bundle IDs which timeout should be overriden
+- `timeout` int: timeout value in seconds
+
 # Complete JSON Example
 
 ```json
