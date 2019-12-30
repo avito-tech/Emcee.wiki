@@ -67,6 +67,12 @@ This is an array of [Destination Configuration objects](https://github.com/avito
 
 Detailed explanation is given on [Queue Termination Policy page](https://github.com/avito-tech/Emcee/wiki/Queue-Termination-Policy).
 
+## `plugins`
+
+URLs to ZIP archive containing `emceeplugin` bundles. You can pass empty array (`[]`) if you don't want any plugins.
+
+Read more about [developing Emcee plugins](https://github.com/avito-tech/Emcee/wiki/Plugins).
+
 # Sample JSON Contents
 
 ```json
