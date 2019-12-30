@@ -119,5 +119,8 @@ cp .build/debug/Plugin "$pluginPath"
 cd "$pluginPath/../"
 rm -rf "$pluginName".zip
 zip -r "$pluginName".zip "$pluginName"
-
 ```
+
+## Using your plugin
+
+You should upload your `YourPlugin.zip` to [your web server](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server). Then you can declare URL to this file as [`plugins` value of queue server configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration#plugins).
