@@ -1,6 +1,6 @@
 Emcee can configure simulator prior running your tests. 
 
-# Localization Settings
+# `simulatorLocalizationSettings`
 
 This object controls various language and keyboard settings.
 
@@ -12,7 +12,7 @@ This object controls various language and keyboard settings.
 - `enableKeyboardExpansion` bool: defines if keyboard is available
 - `didShowInternationalInfoAlert` bool: defines if international info alert will appear or not
 
-# Watchdog Settings
+# `watchdogSettings`
 
 This object controls iOS watchdog settings. Watchdog service monitors your app behavior and terminates it if it does not start in time (20 seconds by default).
 
