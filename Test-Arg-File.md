@@ -80,12 +80,7 @@ Defines how array of tests will be split into buckets. Possible values:
 
 ### `simulatorSettings`
 
-Object describes what settings should be applied to the simulators when running tests on them. The fields are:
-
-- `simulatorLocalizationSettings`: location of ZIP file with JSON that describes simulator localization settings. Optional.
-- `watchdogSettings`: location of ZIP file that describes watchdog modification settings. Optional.
-
-This feature hasn't been tested thoroughly, you may pass `{}` (empty object) as both fields are optional.
+Object describes what settings should be applied to the simulators when running tests on them. [Read more about this feature here](https://github.com/avito-tech/Emcee/wiki/Simulator-Settings).
 
 ### `testDestination`
 
