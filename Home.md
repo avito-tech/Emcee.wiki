@@ -14,12 +14,11 @@ Queue clients are also Emcee processes, they schedule _jobs_ tests to execute, p
 
 You will need:
 
-- **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale
+- **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale. **SSH** is also requirement: Emcee uses SSH to deploy itself on remote machines
 - [**Integrate Runtime Dump**](https://github.com/avito-tech/Emcee/wiki/Runtime-Dump): this allows you and Emcee to query `xctest` bundle for all available tests in it
 - [**HTTP server to store build artifacts**](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server): Emcee is a distributed system — multiple machines would require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place. You will need to upload your artifacts on this web server, so Emcee will be able to fetch them as needed. Also, read about [URL Handling in Emcee](https://github.com/avito-tech/Emcee/wiki/URL-Handling).
 - [**Build artifacts**](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts): you can generate ones using `xcodebuild build-for-testing`, `buck build` or using any other way
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
-- **SSH**: Emcee uses SSH to run itself on remote machines
 - [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names): Emcee uses `hostname` to identify local host name
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - [**Queue Server Destination File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Destination): a JSON file that describes where to start a shared queue as well as where to look for already running shared queue instance
