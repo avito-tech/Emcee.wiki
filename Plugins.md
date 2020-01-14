@@ -6,6 +6,14 @@ Possible use cases for plugins:
 
 - Record videos of tests: e.g. you may develop a logic to purge video if test succeeds, and upload video to your internal storage if test fails, for further investigation. Use `SimulatorVideoRecorder` module for that.
 
+# Test Working Directory
+
+Tests can leave various artifacts in a place where plugin can pick them up later. Emcee creates a special folder and passes it into tests using `EMCEE_TESTS_WORKING_DIRECTORY` environment variable.
+
+Plugin can use `TestsWorkingDirectoryDeterminer` class from `TestsWorkingDirectorySupport` module to determine that path, and then pick up the artifacts left by tests.
+
+It is up to you to determine the protocol between tests and the plugin. As an example, tests can create their reports and store them as JSON files, and plugin can then read these files and operate on them as needed. Tests and plugin can share underlying models to be in sync.
+
 # Implementing plugin
 
 It is convenient to develop Emcee plugins as Swift packages.
