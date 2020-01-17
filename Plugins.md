@@ -1,8 +1,8 @@
-Emcee supports plugins for both workers and queue processes. Plugins do not alter any logic of Emcee, but they can listen to the events and react to them accordingly.
+Emcee runs plugins on its workers. Plugins do not alter any logic of Emcee, but they can listen to the events and react to them accordingly.
 
-Possible use cases for plugins:
+There are many use cases for creating your plugins. Some examples are:
 
-- Integrate your tests with your test management system - for example, update test statuses in your TMS when test finishes.
+- Integrate your tests with your test management system: for example, update test statuses in your TMS when test finishes.
 
 - Record videos of tests: e.g. you may develop a logic to purge video if test succeeds, and upload video to your internal storage if test fails, for further investigation. Use `SimulatorVideoRecorder` module for that.
 
@@ -82,7 +82,7 @@ Plugin can take advantage from [`TestContext`](https://github.com/avito-tech/Emc
 
 ## Wiring up the plugin
 
-Since any plugin is an regular executable, you will need to provide `main.swift` file - your executable entry point. It may contain the following code:
+Since any plugin is a regular executable, you will need to provide `main.swift` file - your executable entry point. It may contain the following code:
 
 ```swift
 import EventBus
@@ -139,4 +139,4 @@ zip -r "$pluginName".zip "$pluginName"
 
 ## Using your plugin
 
-You should upload your `YourPlugin.zip` to [your web server](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server). Then you can declare URL to this file as [`plugins` value of queue server configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration#plugins).
+You should upload your `YourPlugin.zip` to [your web server](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server). Then you can pass URL to this file in [`test arg file`](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File#pluginlocations).
