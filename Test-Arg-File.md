@@ -152,6 +152,20 @@ Example below tells Emcee to create 2 distinct Junit reports: one for tests exec
 }
 ```
 
+## `pluginLocations`
+
+This is an array of URLs to ZIP archives with `.emceeplugin` bundles. Emcee will start plugins for this set of tests. Plugins will run on the workers. You can [learn more](https://github.com/avito-tech/Emcee/wiki/Plugins) about plugins.
+
+```json
+{
+    "pluginLocations": [
+        "http://example.com/plugins/my_tms_plugin.zip#tms.emceeplugin"
+    ]
+}
+```
+
+If you don't have any plugins, just pass an empty array (`[]`).
+
 # Test Arg File Example
 
 ```json
@@ -199,7 +213,8 @@ Example below tells Emcee to create 2 distinct Junit reports: one for tests exec
 		"testTimeoutConfiguration": {
 			"singleTestMaximumDuration": 20,
 			"testRunnerMaximumSilenceDuration": 20
-		}
+		},
+                "pluginLocations:" []
 	}],
 	"priority": 500,
 	"testDestinationConfigurations": []
