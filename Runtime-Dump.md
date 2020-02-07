@@ -41,3 +41,6 @@ There is a sample project that demonstrates how to integrate runtime dump featur
 - All test targets depend on RuntimeDumpSupport target, which is a dynamic framework with entry point
 
 - All test target plists [define `NSPrincipalClass` key](https://github.com/beefon/EmceeExample/blob/master/EmceeSampleApp/EmceeSampleAppTests/Info.plist#L22)
+
+# Runtime dump cache
+In order to reduce number of runtime dump actions on Emcee workers we advise to use cache server to store runtime dump results. User guide [here](https://github.com/avito-tech/Emcee/wiki/Cache#runtime-dump-cache).
