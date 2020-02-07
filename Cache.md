@@ -7,3 +7,9 @@ Emcee maintains file cache on each worker. It lives in `~/Library/Caches/ru.avit
 It is advisable to not mess with cache. The only operation you can perform with it is to nuke it entirely, but be sure all Emcee processes are killed, e.g. by running `pkill Emcee*`.
 
 Multiple instances of Emcee can have access to this shared file cache. This is controlled by a shared file lock on the whole cache. Thus, it is safe to update Emcee queue and workers as needed, they will not affect each other when using file cache.
+
+# Runtime Dump Cache
+
+You can provide JSON remote cache configuration for runtime dump via `--remote-cache-config` argument. If config is provided Emcee will try to obtain cached runtime dump result from remote server and will store new results at this server.
+
+Content of JSON is defined by [configuration file](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeDumpRemoteCache/Models/RuntimeDumpRemoteCacheConfig.swift). Example of JSON File [Here](https://github.com/avito-tech/Emcee/blob/master/Tests/RuntimeDumpTests/RuntimeDumpRemoteCacheConfigTests.swift).
