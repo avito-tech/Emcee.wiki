@@ -10,6 +10,6 @@ Multiple instances of Emcee can have access to this shared file cache. This is c
 
 # Runtime Dump Cache
 
-You can provide JSON remote cache configuration for runtime dump via `--remote-cache-config` argument. If config is provided Emcee will try to obtain cached runtime dump result from remote server and will store new results at this server.
+You can provide remote cache configuration JSON file for runtime dump via --remote-cache-config argument. When config is provided, Emcee will try to obtain cached runtime dump result from remote server and will store new results at this server.
 
-Content of JSON is defined by [configuration file](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeDumpRemoteCache/Models/RuntimeDumpRemoteCacheConfig.swift). Example of JSON File [Here](https://github.com/avito-tech/Emcee/blob/master/Tests/RuntimeDumpTests/RuntimeDumpRemoteCacheConfigTests.swift).
+Content of JSON is defined by [configuration file](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeDumpRemoteCache/Models/RuntimeDumpRemoteCacheConfig.swift). Example of JSON File is [Here](https://github.com/avito-tech/Emcee/blob/master/Tests/RuntimeDumpTests/RuntimeDumpRemoteCacheConfigTests.swift).
