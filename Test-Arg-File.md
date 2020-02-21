@@ -5,7 +5,7 @@ Test Arg File is a JSON file that describes a test plan, or a job. You pass it v
 
 # Schema
 
-JSON schema is defined by [TestArgFile.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/Models/TestArgFile.swift) file. 
+JSON schema is defined by [TestArgFile.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/TestArgFile/TestArgFile.swift) file. 
 
 Root fields:
 
@@ -113,15 +113,31 @@ This *array* defines a list of predicates that will define a list of tests to ru
 
 This field allows you to setup a flexible test plan, e.g. you can repeat tests in it to make Emcee run a single test multiple times.
 
-### `toolResources`
-
-This object describes how Emcee should obtain the tools that allows it to manage simulators and run tests on them.
+### `simulatorControlTool` & `testRunnerTool`
 
 - `simulatorControlTool`: this object describes a tool to control simulators (create, boot, delete, shutdown). Currently only `fbsimctl` is fully supported. The format is: `{"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}`
 
 - `testRunnerTool`: this object describes a tool that allows Emcee to run tests on a booted simulator. Current;y only `fbxctest` is fully supported. The format is: `{"toolType": "fbxctest", "fbxctestLocation": "http://example.com/fbxctest.zip"}`
 
-### `toolchainConfiguration`
+### `simulatorOperationTimeouts`
+
+Specifies simulator operation timeouts and controls automatic simulator shutdown feature. Example value:
+
+```json
+{
+    "simulatorOperationTimeouts": {
+        "create": 20,
+        "boot": 180,
+        "shutdown": 20,
+        "delete": 20,
+        "automaticSimulatorShutdown": 60
+    } 
+}
+```
+
+These timeouts will be applied to a corresponding calls to `fbsimctl`/`xcrun simctl`.
+
+### `developerDir`
 
 Controls what Xcode environment should be used when running tests. The fields are:
 
