@@ -113,11 +113,20 @@ This *array* defines a list of predicates that will define a list of tests to ru
 
 This field allows you to setup a flexible test plan, e.g. you can repeat tests in it to make Emcee run a single test multiple times.
 
-### `simulatorControlTool` & `testRunnerTool`
+### `simulatorControlTool`
 
-- `simulatorControlTool`: this object describes a tool to control simulators (create, boot, delete, shutdown). Currently only `fbsimctl` is fully supported. The format is: `{"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}`
+Describes a tool to control simulators (create, boot, delete, shutdown). Possible values are: 
 
-- `testRunnerTool`: this object describes a tool that allows Emcee to run tests on a booted simulator. Current;y only `fbxctest` is fully supported. The format is: `{"toolType": "fbxctest", "fbxctestLocation": "http://example.com/fbxctest.zip"}`
+- `{"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}` - tells Emcee to use provided `fbsimctl` binary.
+- `{"toolType": "simctl"}` - tells Emcee to use `xcrun simctl` under `DEVELOPER_DIR`.
+
+### `testRunnerTool`
+
+Describes a tool that allows Emcee to run tests on a booted simulator. Currently only `fbxctest` is fully supported. Example values: 
+
+- `{"toolType": "fbxctest", "fbxctestLocation": "http://example.com/fbxctest.zip"}` - tells Emcee to use the provided `fbxctest` binary.
+
+- `{"toolType": "xcodebuild"}` - this mode is currently not supported.
 
 ### `simulatorOperationTimeouts`
 
