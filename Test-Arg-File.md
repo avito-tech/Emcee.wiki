@@ -19,7 +19,7 @@ Each entry describe test bundle and tests that you'd like to execute. The fields
 
 ### `buildArtifacts`
 
-This is an object which describes build artifacts. Its content depends on type of tests you want to execute, you can [read more here](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts). 
+This is an object which describes build artifacts. Its content depends on type of tests you want to execute, you can [read more here](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts-and-Test-Types). 
 
 The fields are:
 
