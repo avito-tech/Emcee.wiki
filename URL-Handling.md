@@ -5,3 +5,5 @@ For example, the following URL means fetch ZIP from `http://example.com/archive.
 ```
 http://example.com/archive.zip#apps/MyApp.app
 ```
+
+Emcee uses URL as a key to most caches. E.g. build artifacts and runtime dump results are cached for URL. It is important to understand that changing contents of URLs remotely may not be respected by Emcee if it already has a local copy in its cache.
