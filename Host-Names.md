@@ -3,3 +3,5 @@ Since Emcee runs across network, it must communicate with other machines. In ord
 ```
 sudo scutil --set HostName machine.example.com
 ```
+
+`gethostname()` is used to start Emcee plugins and point them back to Emcee worker instances, so they can communicate with each other.
