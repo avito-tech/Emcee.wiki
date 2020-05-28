@@ -1,6 +1,6 @@
 # File Cache
 
-Emcee caches contents of URLs locally. You should not change the files behind URLs that you pass to Emcee. These changes might be not picked up, unless you nuke the caches.Generate new URLs instead. 
+Emcee caches contents of URLs locally. You should not change the files behind URLs that you pass to Emcee. These changes might be not picked up, unless you nuke the caches. Generate new URLs instead. 
 
 Emcee maintains file cache on each worker. It lives in `~/Library/Caches/ru.avito.Runner.cache/`. Currently it keeps only the files used by test runner within the last hour.
 
