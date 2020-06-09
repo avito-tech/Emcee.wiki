@@ -15,20 +15,6 @@ The following values are supported:
 In this mode, Emcee queue server (and its workers) will not terminate automatically at all. 
 
 Usually it does not make sense to use this policy.
-
-### `after`
-
-```json
-{
-    "queueServerTerminationPolicy": {
-        "caseId": "after",
-        "period": 600
-    }
-}
-```
-
-In this mode, Emcee queue server will stop accepting new jobs after the given period of time (600 seconds in this example). Then it will finish all ongoing jobs and terminate itself.
-
 ### `afterBeingIdle`
 
 ```json
