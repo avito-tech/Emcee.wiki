@@ -1,6 +1,6 @@
 Test Arg File is a JSON file that describes a test plan, or a job. You pass it via `--test-arg-file` argument. It is required to:
 
-- perform a runtime dump
+- perform a test discovery
 - schedule tests onto a shared queue
 
 # Schema
@@ -27,44 +27,44 @@ The fields are:
 
 - `runner`: the location of a ZIP file with `XCTRunner` app (e.g. `TargetName-Runner.app`). This is *optional* field, it is required only when you want to run UI tests.
 
-- `xcTestBundle`: the description of test bundle. This is *required* field for all types of tests. You must set an object with the following structure to this field:
+- `xcTestBundle`: the description of test bundle. This is *required* field for all types of tests. This object is described by [XcTestBundle](https://github.com/avito-tech/Emcee/blob/master/Sources/BuildArtifacts/XcTestBundle.swift):
 
 ```json
 {
     "xcTestBundle": {
-        "runtimeDumpKind": "appTest OR logicTest",
+        "testDiscoveryMode": "parseFunctionSymbols OR runtimeExecutableLaunch OR runtimeLogicTest OR runtimeAppTest",
         "location": "http://host/file.zip#path/to/TestBundle.xctest"
     }
 }
 ```
 
-  When you specify `runtimeDumpKind` as `logicTest`, the runtime dump will be ran in logic test mode. This is fast as it does not require iOS Simulator environment to be present. If your entry point has access to UIKit or any other technology that requires iOS Simulator environment, you must specify `appTest` in `runtimeDumpKind` field. This will boot iOS Simulator in order to perform runtime dump.
-
-- `additionalApplicationBundles`: this is an array of all possible apps your tests may refer to. This is required field for all types of tests, and if your tests do not deal with other apps, simply pass empty array here (`[]`). Otherwise, if your Xcode project has multiple buildable apps, and if your tests require them to be launched during test execution, you must pass here locations to ZIP archive for each required app. This field is quite similar to `appBundle`, it kind of extends it to support multiple apps.
+- `additionalApplicationBundles`: this is an array of all possible apps your tests may use, e.g. they may launch these apps. This is required field for all types of tests, and if your tests do not deal with other apps, simply pass empty array here (`[]`). Otherwise, if your Xcode project has multiple buildable apps, and if your tests require them to be launched during test execution, you must pass here locations to ZIP archive for each required app. This field is similar to `appBundle`, it kind of extends it to support multiple apps launch during test run.
 
 Below is a complete JSON for build artifacts that can be used to run UI tests:
 
 ```json
 {
-    "appBundle": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/MyApp.zip#MyApp.app",
-    "runner": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/MyAppUITests-Runner.zip#MyAppUITests-Runner.app",
+    "appBundle": "http://example.com/MyApp.zip#MyApp.app",
+    "runner": "http://example.com/MyAppUITests-Runner.zip#MyAppUITests-Runner.app",
     "xcTestBundle": {
-        "runtimeDumpKind": "logicTest",
-        "location": "http://example.com/build/E8CED8E8-DE83-46FE-AEE2-0A503E1C90C8/UITests.xctest.zip#UITests.xctest"
+        "testDiscoveryMode": "parseFunctionSymbols",
+        "location": "http://example.com/UITests.xctest.zip#UITests.xctest"
     },
     "additionalApplicationBundles": []
 }
 ```
 
-Note that URLs to ZIP archive contain reference to the underlying files. You can read more about this on [URL Handling page](https://github.com/avito-tech/Emcee/wiki/URL-Handling).
+Note that URLs to ZIP archive contain reference to the files in the archives. You can read more about this on [URL Handling page](https://github.com/avito-tech/Emcee/wiki/URL-Handling) page.
 
 ### `environment`
 
 Defines test environment variables. Emcee does not read Xcode project or scheme settings, so you'll have to fill this field as needed.
 
+This is a map from string keys to string values.
+
 ### `numberOfRetries`
 
-How many times failed tests should be attempted to run again. Allows to deal with flakiness. If you pass `0` (zero) here, Emcee will run test only once, that is, it will perform a single attempt to run test.
+How many times failed tests should be attempted to run **again**. Allows to deal with flakiness. If you pass `0` (zero) here, Emcee will run test only once, that is, it will perform a single attempt to run test.
 
 ### `scheduleStrategy`
 
@@ -93,7 +93,8 @@ This object defines what device and runtime to use to run tests. The format is s
 This object describes timeouts for each test in a job. The fields are:
 
 - `singleTestMaximumDuration` - maximum test duration in seconds. This is required field.
-- `testRunnerMaximumSilenceDuration` - maximum duration of silence of the runner process (fbxctest/xcodebuild) in seconds. For shorter tests (e.g. 5 minutes) you may set it equal to `singleTestMaximumDuration`, but if you have long running tests, you may want to set it to shorter amount. Thus, if runner process does not output anything to stdout/stderr, Emcee will fail the tests because of runner stall.
+
+- `testRunnerMaximumSilenceDuration` - maximum duration of silence of the runner process (`fbxctest`/`xcodebuild`) in seconds. For shorter tests (e.g. 5 minutes) you may set it equal to `singleTestMaximumDuration`, but if you have long running tests, you may want to set it to shorter amount. Thus, if runner process does not output anything to stdout/stderr, Emcee will fail the tests because of runner stall.
 
 ### `testType`
 
@@ -109,7 +110,7 @@ This *array* defines a list of predicates that will define a list of tests to ru
 
 - `{"predicateType": "allDiscoveredTests"}` - this will run all tests in `xctest` bundle. Usually you'll want to use this kind of predicate. You just pass an array with this single object in it.
 
-- `{"predicateType": "testName", "singleTestName": "TestClassName/testMethod"}` - this will run a single test `TestClassName/testMethod`. You can pass multiple objects of this kind and tell Emcee a concrete list of tests to execute.
+- `{"predicateType": "testName", "singleTestName": "TestClassName/testMethod"}` - this will run a single test `TestClassName/testMethod`. You can pass **multiple objects** of this kind and tell Emcee a concrete list of tests to execute.
 
 This field allows you to setup a flexible test plan, e.g. you can repeat tests in it to make Emcee run a single test multiple times.
 
@@ -122,11 +123,13 @@ Describes a tool to control simulators (create, boot, delete, shutdown). Possibl
 
 ### `testRunnerTool`
 
-Describes a tool that allows Emcee to run tests on a booted simulator. Currently only `fbxctest` is fully supported. Example values: 
+Describes a tool that allows Emcee to run tests on a booted simulator. Example values: 
+
+- `{"toolType": "xcodebuild"}` - use `xcodebuild` to run tests.
+
+- `{"toolType": "xcodebuild", "xctestJsonLocation": "URL"}` - use `xcodebuild` with a provided XCTest JSON shim to run tests.
 
 - `{"toolType": "fbxctest", "fbxctestLocation": "http://example.com/fbxctest.zip"}` - tells Emcee to use the provided `fbxctest` binary.
-
-- `{"toolType": "xcodebuild"}` - this mode is currently not supported.
 
 ### `simulatorOperationTimeouts`
 
@@ -139,7 +142,8 @@ Specifies simulator operation timeouts and controls automatic simulator shutdown
         "boot": 180,
         "shutdown": 20,
         "delete": 20,
-        "automaticSimulatorShutdown": 60
+        "automaticSimulatorShutdown": 600,
+        "automaticSimulatorDelete": 600
     } 
 }
 ```
@@ -148,15 +152,17 @@ These timeouts will be applied to a corresponding calls to `fbsimctl`/`xcrun sim
 
 ### `developerDir`
 
-Controls what Xcode environment should be used when running tests. The fields are:
+Controls what Xcode environment should be used when running tests. Defining a correct Xcode environment is important for stabilizing tests. Emcee will use this setting to find Xcode. It will then append `DEVELOPER_DIR` environment to all invocations of `xcrun`, `xcodebuild`, etc.
 
-- `developerDir`: Emcee will use this setting to find Xcode. It will then append `DEVELOPER_DIR` environment to all invocations. Defining a correct Xcode environment is important for stabilizing tests.
+Possible values are:
 
-  - You can use `{"kind": "current"}` to make Emcee use current Xcode version defined by `xcode-select -p`. This is okay if you have only a single Xcode installed on your workers.
+- `{"kind": "current"}`: this value makes Emcee to use current Xcode version defined by `xcode-select -p`. This is okay if you have only a single Xcode installed on your workers, but always prefer to explicitly set Xcode version.
 
-  - It is better to specify required Xcode version explicitly. Use `{"kind": "useXcode", "CFBundleShortVersionString": "11.2.1"}` to make Emcee look for Xcode 11.2.1 (in this case) and fail if such Xcode does not exist.
+- `{"kind": "useXcode", "CFBundleShortVersionString": "11.5"}`: this value makes Emcee to look for Xcode 11.5 (in `/Applications`) and fail test run if such Xcode does not exist.
 
 ## `testDestinationConfigurations`
+
+This setting defined specific outputs per test destination.
 
 You may specify `testDestinationConfigurations: []` if you don't want to have a specific outputs to be generated. Otherwise, specify a pair of `test destination` and `report output` objects. Emcee will iterate over test results and create a separate Junit for each test destination.
 
@@ -197,38 +203,33 @@ If you don't have any plugins, just pass an empty array (`[]`).
 {
 	"entries": [{
 		"testsToRun": [
-			{"predicateType": "allProvidedByRuntimeDump"}
+			{"predicateType": "allDiscoveredTests"}
 		],
 		"testDestination": {
 			"deviceType": "iPhone 7", "runtime": "11.3"
 		},
 		"numberOfRetries": 5,
 		"environment": {
-			"SOME_ENV": "it will be available in tests via ProcessInfo.processInfo.environment"
+			"SOME_ENV": "your tests will be able to read these envs via ProcessInfo.processInfo.environment"
 		},
 		"testType": "logicTest",
 		"buildArtifacts": {
 			"xcTestBundle": {
 				"location": "http://example.com/file.zip#FunctionalTests.xctest",
-				"runtimeDumpKind": "logicTest"
+				"testDiscoveryMode": "parseFunctionSymbols"
 			},
 			"additionalApplicationBundles": []
 		},
-		"toolResources": {
-			"simulatorControlTool": {
-				"toolType": "fbsimctl",
-				"location": "http://example.com/fbsimctl.zip"
-			},
-			"testRunnerTool": {
-				"toolType": "fbxctest",
-				"fbxctestLocation": "http://example.com/fbxctest.zip"
-			}
+		"simulatorControlTool": {
+			"tool": {"toolType": "simctl"},
+			"location": "insideUserLibrary"
 		},
-		"toolchainConfiguration": {
-			"developerDir": {
-				"kind": "useXcode",
-				"CFBundleShortVersionString": "11.2.1"
-			}
+		"testRunnerTool": {
+			"toolType": "xcodebuild"
+		},
+		"developerDir": {
+			"kind": "useXcode",
+			"CFBundleShortVersionString": "11.5"
 		},
 		"scheduleStrategy": "progressive",
 		"simulatorSettings": {
