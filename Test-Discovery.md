@@ -1,9 +1,15 @@
 Emcee allows you to query your test bundle and extract discovered tests from it. There are different ways of doing it. 
 
-# Parsing Function Symbols
+# `parseFunctionSymbols` test discovery mode
 
 This is the most easy way of discovering tests, but it is also the most limited and the most error prone way. 
-Emcee will run `nm -j -U bundle.xctest/TestBinary` to extract all symbols from the test bundle. Then Emcee will load `libswiftDemangle.dylib` from the provided Developer Dir (see test arg file), demangle all Swift symbols, and extract all method names that have a signature in form of `@objc ModuleName.ClassName.testMethodName() -> ()`.
+Emcee will run 
+
+```shell
+nm -j -U bundle.xctest/TestBinary
+``` 
+
+to extract all symbols from the test bundle. Then Emcee will load `libswiftDemangle.dylib` from the provided Developer Dir (see test arg file), demangle all Swift symbols, and extract all method names that have a signature in form of `@objc ModuleName.ClassName.testMethodName() -> ()`.
 
 There could be false positive and false negative results. This method does not provide any additional information about tests, except test class and method names. Good side: no source code modification is required.
 
@@ -25,7 +31,7 @@ Again, there are different ways of performing test discovery using runtime dump 
 
 Emcee has a [**sample code**](https://github.com/avito-tech/Emcee/tree/master/Samples/RuntimeDump) for runtime dump implementation that can be adopted for your needs. 
 
-## `runtimeExecutableLaunch`
+## `runtimeExecutableLaunch` test discovery mode
 
 This technique launches your app, which in turn will load your xctest bundle, and perform runtime dump. Good side: Emcee will launch your app without booting up Simulator, which is fast, and enough to hit your app's `main()` entry point. Inside your `main()` look up for the following environment variables:
 
@@ -77,11 +83,11 @@ import Foundation
 }
 ```
 
-## `runtimeLogicTest`
+## `runtimeLogicTest` test discovery mode
 
 This method will launch your test bundle in logic test mode, instantiating your test bundle's `NSPrincipalClass`, from which you can dump all test methods available in runtime. This is faster than `runtimeAppTest`, but slower than `runtimeExecutableLaunch`. Only tests source code is modified.
 
-## `runtimeAppTest`
+## `runtimeAppTest` test discovery mode
 
 This method will launch your test bundle in application test mode, launching your app first and then instantiating your `NSPrincipalClass` of your test bundle, from which you can dump all test methods. This is the slowest way of test discovery. Only tests source code is modified.
 
