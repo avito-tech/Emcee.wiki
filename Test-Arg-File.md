@@ -27,12 +27,12 @@ The fields are:
 
 - `runner`: the location of a ZIP file with `XCTRunner` app (e.g. `TargetName-Runner.app`). This is *optional* field, it is required only when you want to run UI tests.
 
-- `xcTestBundle`: the description of test bundle. This is *required* field for all types of tests. This object is described by [XcTestBundle](https://github.com/avito-tech/Emcee/blob/master/Sources/BuildArtifacts/XcTestBundle.swift):
+- `xcTestBundle`: the test bundle and [test discovery mode](https://github.com/avito-tech/Emcee/wiki/Test-Discovery) for it. This is *required* field for all types of tests. This object is described by [XcTestBundle](https://github.com/avito-tech/Emcee/blob/master/Sources/BuildArtifacts/XcTestBundle.swift):
 
 ```json
 {
     "xcTestBundle": {
-        "testDiscoveryMode": "parseFunctionSymbols OR runtimeExecutableLaunch OR runtimeLogicTest OR runtimeAppTest",
+        "testDiscoveryMode": "read more",
         "location": "http://host/file.zip#path/to/TestBundle.xctest"
     }
 }
