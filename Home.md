@@ -34,18 +34,18 @@ $ Emcee runTestsOnRemoteQueue \
       --temp-folder /path/to/temp_folder
 ```
 
-# CLI Help
+# Using CLI
 
 To list all commands run:
 
 ```shell
-Emcee help
+$ Emcee help
 ```
 
 To list all command arguments, run:
 
 ```shell
-Emcee help --command <command_name>
+$ Emcee help --command <command_name>
 ```
 
 # Glossary
