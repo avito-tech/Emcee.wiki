@@ -9,7 +9,7 @@ Emcee will run
 nm -j -U bundle.xctest/TestBinary
 ``` 
 
-to extract all symbols from the test bundle. Then Emcee will load `libswiftDemangle.dylib` from the provided Developer Dir (see test arg file), demangle all Swift symbols, and extract all method names that have a signature in form of `@objc ModuleName.ClassName.testMethodName() -> ()`.
+to extract all symbols from the test bundle. Then Emcee will load `libswiftDemangle.dylib` from the provided [developer dir](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File#developerdir), demangle all Swift symbols, and extract all method names that have a signature in form of `@objc ModuleName.ClassName.testMethodName() -> ()`.
 
 There could be false positive and false negative results. This method does not provide any additional information about tests, except test class and method names. Good side: no source code modification is required.
 
