@@ -6,31 +6,30 @@ Emcee allows you to run iOS tests on multiple machines. "Emcee" means [master of
 
 Emcee starts a daemon on a dedicated machine, it behaves like a _shared queue server_, or simply _queue_. Queue then starts daemons on all worker machines, let's call them the _workers_.
 
-Workers use REST API to talk to the queue. They fetch buckets, run tests and return back the test results.
+Workers use REST API to talk to the queue. They fetch buckets, run tests and send back the test results.
 
-Queue clients are also Emcee processes, they schedule _jobs_ tests to execute, poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build).
+Queue clients are also Emcee processes, they schedule _jobs_ to execute (tests), poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build).
 
 # How to start using Emcee
 
 You will need:
 
-- **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale. **SSH** is also requirement: Emcee uses SSH to deploy itself on remote machines
-- [**Integrate Runtime Dump**](https://github.com/avito-tech/Emcee/wiki/Runtime-Dump): this allows you and Emcee to query `xctest` bundle for all available tests in it
+- **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale. **SSH** is also requirement: Emcee uses SSH to deploy itself on remote machines. Do [**set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names) for your machines, or use LAN IP addresses when configuring Emcee.
 - [**HTTP server to store build artifacts**](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server): Emcee is a distributed system — multiple machines would require to fetch build artifacts to run tests locally, so there must be a way to store them in a shared place. You will need to upload your artifacts on this web server, so Emcee will be able to fetch them as needed. Also, read about [URL Handling in Emcee](https://github.com/avito-tech/Emcee/wiki/URL-Handling).
 - [**Build artifacts**](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts): you can generate ones using `xcodebuild build-for-testing`, `buck build` or using any other way
 - [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
-- [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names): Emcee uses `hostname` to identify local host name
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - [**Queue Server Destination File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Destination): a JSON file that describes where to start a shared queue as well as where to look for already running shared queue instance
-- [**Integrate Emcee with your test environment**](https://github.com/avito-tech/Emcee/wiki/Plugins): do things like record and store video, update test results, et cetera and et cetera. 
+- [**Integrate Emcee with your test environment**](https://github.com/avito-tech/Emcee/wiki/Plugins): do things like record and store video, upload test results to your test management system, et cetera and et cetera. 
 
 To run test invoke:
 
 ```shell
 $ Emcee runTestsOnRemoteQueue \ 
+      --emcee-version "900" \
+      --job-id "YourJobId" \
       --queue-server-destination shared_queue_deployment_destinations.json \
       --queue-server-run-configuration-location http://example.com/queue_config.zip#config.json \
-      --run-id UUID_OF_JOB \
       --test-arg-file /path/to/testargfile.json \
       --temp-folder /path/to/temp_folder
 ```
