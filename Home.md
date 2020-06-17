@@ -34,6 +34,20 @@ $ Emcee runTestsOnRemoteQueue \
       --temp-folder /path/to/temp_folder
 ```
 
+# CLI Help
+
+To list all commands run:
+
+```shell
+Emcee help
+```
+
+To list all command arguments, run:
+
+```shell
+Emcee help --command <command_name>
+```
+
 # Glossary
 
 - *Queue* - `EmceeQueue` process that provides jobs to the workers and load-balances them
