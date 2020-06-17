@@ -21,7 +21,9 @@ Using this method requires test source code modification, but it allows you to:
 
 This method allows you to get a completely filled [`DiscoveredTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/TestDiscovery/Models/DiscoveredTestEntry.swift) object.
 
-Again, there are different ways of performing test discovery using runtime dump technique.
+Again, there are different ways of performing test discovery using runtime dump technique. 
+
+Emcee has a [**sample code**](https://github.com/avito-tech/Emcee/tree/master/Samples/RuntimeDump) for runtime dump implementation that can be adopted for your needs. 
 
 ## `runtimeExecutableLaunch`
 
