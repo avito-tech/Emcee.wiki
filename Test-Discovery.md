@@ -15,7 +15,7 @@ There could be false positive and false negative results. This method does not p
 
 # Runtime Dump
 
-If you want to have a richer test discovery experience, you can annotate your tests and inject a runtime dump support.
+If you want to have a richer test discovery experience, you can annotate your tests and inject a runtime dump support. 
 
 Using this method requires test source code modification, but it allows you to:
 
@@ -25,7 +25,7 @@ Using this method requires test source code modification, but it allows you to:
 
 - Annotate your tests with additional information using tag system
 
-This method allows you to get a completely filled [`DiscoveredTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/TestDiscovery/Models/DiscoveredTestEntry.swift) object.
+This method allows you to get a completely filled [`DiscoveredTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/TestDiscovery/Models/DiscoveredTestEntry.swift) object. You can read a bit more about runtime dump [here](https://github.com/avito-tech/Emcee/wiki/Runtime-Dump).
 
 Again, there are different ways of performing test discovery using runtime dump technique. 
 
