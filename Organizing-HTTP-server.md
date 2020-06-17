@@ -1,4 +1,4 @@
-Since Emcee is a distributed test runner, it will need various artifacts in order to run tests. These artifacts will be fetched as needed to different worker machines, so they should be available for fetch any time after you schedule tests for execution.
+Since Emcee is a distributed test runner, it will need various artifacts (app bundle, test bundle, etc.) in order to run tests. These artifacts will be fetched as needed to different worker machines, so they should be available for fetch any time after you schedule tests for execution.
 
 In Avito, we use TeamCity as CI, and Artifactory as build artifacts storage. Below are our practices of organizing the storage.
 
