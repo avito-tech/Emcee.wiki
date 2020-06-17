@@ -11,6 +11,7 @@ This object controls various language and keyboard settings.
 - `addingEmojiKeybordHandled` bool: defines if emoji UI alert will appear or not
 - `enableKeyboardExpansion` bool: defines if keyboard is available
 - `didShowInternationalInfoAlert` bool: defines if international info alert will appear or not
+- `didShowContinuousPathIntroduction` bool: defines if a keyboard banner describing gesture based text input will appear or not
 
 # `watchdogSettings`
 
@@ -31,7 +32,8 @@ This object controls iOS watchdog settings. Watchdog service monitors your app b
             "languages": ["ru-US", "en", "ru-RU"],
             "addingEmojiKeybordHandled": true,
             "enableKeyboardExpansion": true,
-            "didShowInternationalInfoAlert": true
+            "didShowInternationalInfoAlert": true,
+            "didShowContinuousPathIntroduction": true
         },
         "watchdogSettings": {
             "bundleIds": ["sample.app"],
