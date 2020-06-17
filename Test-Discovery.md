@@ -1,6 +1,6 @@
 Emcee allows you to query your test bundle and extract discovered tests from it. There are different ways of doing it. 
 
-# `parseFunctionSymbols` test discovery mode
+## `parseFunctionSymbols` test discovery mode
 
 This is the most easy way of discovering tests, but it is also the most limited and the most error prone way. 
 Emcee will run 
