@@ -103,4 +103,24 @@ final class SomeUITest: TestCase {
 }
 ```
 
+`TestCaseInfo` can be as simple as:
+
+```swift
+public final class TestCaseInfo {
+    public let id: Int?
+    public let name: String?
+    public let tags: [String]
+    public let file: String
+    public let line: Int
+
+    public init(
+        id: Int? = nil,
+        name: String? = nil,
+        tags: [String] = [],
+        file: String = #file,
+        line: Int = #line
+    ) { ... }
+}
+```
+
 Since in runtime dump we instantiate all `XCTestCase` objects, we can try to cast them to `TestCase` and extract the value for `info: TestCaseInfo` field.
