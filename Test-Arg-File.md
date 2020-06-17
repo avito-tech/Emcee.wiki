@@ -116,10 +116,16 @@ This field allows you to setup a flexible test plan, e.g. you can repeat tests i
 
 ### `simulatorControlTool`
 
-Describes a tool to control simulators (create, boot, delete, shutdown). Possible values are: 
+Describes a tool to control simulators (create, boot, delete, shutdown) and where simulators are created. Possible values are: 
 
-- `{"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}` - tells Emcee to use provided `fbsimctl` binary.
-- `{"toolType": "simctl"}` - tells Emcee to use `xcrun simctl` under `DEVELOPER_DIR`.
+- `{"location": "insideUserLibrary", "tool": {"toolType": "simctl"}}` - tells Emcee to use `xcrun simctl` under `DEVELOPER_DIR`.
+- `{"location": "insideUserLibrary", "tool": {"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}}` - tells Emcee to use provided `fbsimctl` binary.
+
+Emcee supports the following simulator location settings:
+
+- `{"location": "insideUserLibrary"}`: tells Emcee to create simulators in default location (`~/Library/Developer/CoreSimulator/Devices`). This is a preferred location.
+
+- `{"location": "insideEmceeTempFolder"}`: tells Emcee to create simulators in its temp folder (this mode is not compatible with `xcodebuild` test runner tool)
 
 ### `testRunnerTool`
 
@@ -233,14 +239,26 @@ If you don't have any plugins, just pass an empty array (`[]`).
 		},
 		"scheduleStrategy": "progressive",
 		"simulatorSettings": {
-			"simulatorLocalizationSettings": null,
-			"watchdogSettings": null
+			"simulatorLocalizationSettings": {
+				"localeIdentifier": "ru_US",
+				"keyboards":  ["ru_RU@sw=Russian;hw=Automatic", "en_US@sw=QWERTY;hw=Automatic"],
+				"passcodeKeyboards": ["ru_RU@sw=Russian;hw=Automatic", "en_US@sw=QWERTY;hw=Automatic"],
+				"languages": ["ru-US", "en", "ru-RU"],
+				"addingEmojiKeybordHandled": true,
+				"enableKeyboardExpansion": true,
+				"didShowInternationalInfoAlert": true,
+				"didShowContinuousPathIntroduction": true
+			},
+			"watchdogSettings": {
+				"bundleIds": ["sample.app"],
+				"timeout": 42
+			}
 		},
 		"testTimeoutConfiguration": {
 			"singleTestMaximumDuration": 20,
 			"testRunnerMaximumSilenceDuration": 20
 		},
-                "pluginLocations:" []
+                "pluginLocations": []
 	}],
 	"priority": 500,
 	"testDestinationConfigurations": []
