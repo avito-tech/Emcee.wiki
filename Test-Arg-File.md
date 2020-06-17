@@ -258,6 +258,14 @@ If you don't have any plugins, just pass an empty array (`[]`).
 			"singleTestMaximumDuration": 20,
 			"testRunnerMaximumSilenceDuration": 20
 		},
+		"simulatorOperationTimeouts": {
+			"create": 20,
+			"boot": 180,
+			"shutdown": 20,
+			"delete": 20,
+			"automaticSimulatorShutdown": 600,
+			"automaticSimulatorDelete": 600
+		},
                 "pluginLocations": []
 	}],
 	"priority": 500,
