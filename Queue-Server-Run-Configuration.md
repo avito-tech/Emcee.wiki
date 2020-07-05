@@ -78,7 +78,6 @@ Read more about [developing Emcee plugins](https://github.com/avito-tech/Emcee/w
     "analyticsConfiguration": {},
     "plugins": [],
     "checkAgainTimeInterval": 30,
-    "reportAliveInterval": 30,
     "deploymentDestinationConfigurations": [
         {
             "destinationIdentifier": "test-runner01.example.com",
