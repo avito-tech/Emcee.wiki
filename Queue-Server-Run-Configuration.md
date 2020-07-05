@@ -61,6 +61,8 @@ This is an array of [Destination Configuration objects](https://github.com/avito
 
 ## `queueServerTerminationPolicy`
 
+Defines when queue server will automatically terminate itself.
+
 Detailed explanation is given on [Queue Termination Policy page](https://github.com/avito-tech/Emcee/wiki/Queue-Termination-Policy).
 
 ## `plugins`
