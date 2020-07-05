@@ -43,13 +43,9 @@ If you don't want any analytics, provide an empty JSON object:
 }
 ```
 
-## `checkAgainTimeInterval` and `reportAliveInterval`
+## `checkAgainTimeInterval`
 
-This is currently an implementation detail of Emcee. It is recommended to set these values to `30` seconds.
-
-`checkAgainTimeInterval` defines how often workers poll the queue for buckets to execute.
-
-`reportAliveInterval` defines how often workers report their aliveness. If worker won't report aliveness for this amount of time, queue will consider the worker as silent (dead) and re-schedule its buckets back to queue to avoid losing them.
+`checkAgainTimeInterval` defines how often workers poll the queue for buckets to execute. Use a value of `30` seconds.
 
 ## `workerDeploymentDestinations`
 
