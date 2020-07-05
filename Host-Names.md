@@ -1,4 +1,4 @@
-Since Emcee runs across network, it must communicate with other machines. In order to make it work properly, you'll have to setup DNS in your local network. Additionally, you should set computer names on each machine since Emcee uses `gethostname()` API to obtain local host name.
+Since Emcee runs across network, it must communicate with other machines. In order to make it work properly, you'll have to **setup DNS** in your local network. Additionally, you should set computer names on each machine since Emcee uses `gethostname()` API to obtain local host name.
 
 ```
 sudo scutil --set HostName machine.example.com
