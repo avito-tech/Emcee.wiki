@@ -4,7 +4,7 @@ In order to enable Graphite events reporting, you must provide necessary setting
 
 # Events
 
-All events will be prefixed by a string from queue configuration.
+All events will be prefixed by a string from queue configuration. `reserved` values may be used in a future releases for additional information.
 
 ***
 ```
