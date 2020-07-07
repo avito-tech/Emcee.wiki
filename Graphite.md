@@ -100,3 +100,73 @@ This event indicates a duration between when test `test_class_name/test_method_n
 This event indicates a `status` of `worker_id` for queue with `emcee_version` version. Queue host must be added as well, but it is not there yet.
 Workers may have different statuses, e.g. `notRegistered` when worker has failed to start (or still starting), `disabled` when worker has been explicitly disabled, `silent` when worker has started but became unresponsive, and `alive` when worker appears to be working normally.
 
+***
+```
+[prefix].test.duration.<result>.<worker_host>.<test_class>.<test_method>.<emcee_version>.reserved.reserved
+```
+
+This event indicates a duration of the given test after it has been executed on `worker_host`, and a general test result (`success`/`failure`/`lost`). 
+
+***
+```
+[prefix].test.started.<worker_host>.<test_class>.<test_method>.<emcee_version>.reserved.reserved
+```
+
+This event indicates that a given test started.
+
+***
+```
+[prefix].test.finished.<result>.<worker_host>.<test_class>.<test_method>.<emcee_version>.reserved.reserved
+```
+
+This event indicates that a given test finished with a given result.
+
+***
+```
+[prefix].test.preflight.<worker_host>.<emcee_version>.reserved.reserved.reserved
+```
+
+This event indicates a duration between when runner process (e.g. `xcodebuild`) starts and until the first test starts execution. This metric indicates a test runner overhead before it actually starts executing tests.
+
+***
+```
+[prefix].test.postflight.<worker_host>.<emcee_version>.reserved.reserved.reserved
+```
+
+This event indicates a duration between when the last test in a bucket finishes and until test runner (e.g. `xcodebuild`) terminates. This metric indicates a test runner overhead after it ran all tests.
+
+
+***
+```
+[prefix].test.between_tests.duration.<worker_host>.<emcee_version>.reserved.reserved.reserved
+```
+
+This metric indicates a time between a previous test finish and the next test start events. This value may indicate a possible overhead of test preparation or tear down.
+
+***
+```
+[prefix].simulator.allocation.duration.<worker_host>.<allocation_outcome>.<emcee_version>.reserved.reserved.reserved
+```
+
+This metric represents a duration of how long the simulator being prepared for test execution. This duration may or may not include creation, boot and patching timings. Generally this metric means how ready the simulator was to start executing a test. This metric will grow if you delete simulators more often, and it will tend to zero if simulators are already ready for test execution.
+
+***
+```
+[prefix].simulator.action.duration.<action>.<worker_host>.<device_type>.<runtime>.<is_success>.<emcee_version>.reserved.reserved.reserved
+```
+
+This metric represents a duration of different simulator actions like `create`, `boot`, `shutdown`, `delete`. 
+
+***
+```
+[prefix].runtime_dump.test_case_count.<test_bundle_name>.<emcee_version>.reserved.reserved.reserved
+```
+
+This metric indicates how many test cases (`XCTestCase` subclasses) were discovered in a `test_bundle_name` test bundle.
+
+***
+```
+[prefix].runtime_dump.test_count.<test_bundle_name>.<emcee_version>.reserved.reserved.reserved
+```
+
+This metric indicates how many tests (`test*` methods) were discovered in a `test_bundle_name` test bundle.
