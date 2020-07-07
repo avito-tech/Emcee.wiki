@@ -15,28 +15,28 @@ Indicates how many workers are utilizable by the given queue host and version. T
 
 ***
 ```
-[prefix].queue.buckets.dequeue.<worker_id>.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.buckets.dequeue.<worker_id>.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
 An event of dequeueing a single bucket by the given `worker_id`.
 
 ***
 ```
-[prefix].queue.tests.dequeue.<worker_id>.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.tests.dequeue.<worker_id>.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
 An event of dequeueing a number of tests by the given `worker_id`. Test count depends on how many tests are in the dequeued bucket.
 
 ***
 ```
-[prefix].queue.buckets.enqueue.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.buckets.enqueue.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
 An event of bucket enqueueing. Happens when you schedule a job with tests. Each bucket may contain an arbitrary number of tests.
 
 ***
 ```
-[prefix].queue.tests.enqueue.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.tests.enqueue.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
 An event of test enqueueing. Happens when you schedule a job with tests. 
@@ -79,15 +79,21 @@ This is a global metric for all jobs across the queue running on `queue_host` an
 
 ***
 ```
-[prefix].queue.buckets.stuck.<reason>.<queue_host>.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.buckets.stuck.<reason>.<worker_id>.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
-This event happens when a queue running on `queue_host` and with `emcee_version` version detects a stuck bucket, and it re-enqueues it back to the queue. `reason` indicates why queue decided to re-enqueue the bucket: it can be because worker process is silent (e.g. crashed) or because it lost its bucket (switched to processing another bucket without retuning back the testing results).
-
+This event happens when a queue running on `queue_host` and with `emcee_version` version detects a stuck bucket on a worker `worker_id`, and it re-enqueues it back to the queue. `reason` indicates why queue decided to re-enqueue the bucket: it can be because worker process is silent (e.g. crashed) or because it lost that bucket, i.e. switched to processing another bucket without retuning back the testing results.
 
 ***
 ```
-[prefix].tests.time_to_start.<test_class_name>.<test_method_name>.<emcee_version>.reserved.reserved.reserved
+[prefix].queue.buckets.time_to_dequeue.<emcee_version>.<queue_host>.reserved.reserved
+```
+
+Metric represents a duration between enqueueing bucket to the queue and dequeueing it by a worker.
+
+***
+```
+[prefix].tests.time_to_start.<test_class_name>.<test_method_name>.<emcee_version>.<queue_host>.reserved.reserved
 ```
 
 This event indicates a duration between when test `test_class_name/test_method_name` is enqueued to the queue and it starts executing. This metric indicates how long the test was held in the queue. Generally it does not matter which exact test has been held. Holding tests in queue for long durations means workers are not serving the queue fast enough, and that jobs are moving slower for the users.
