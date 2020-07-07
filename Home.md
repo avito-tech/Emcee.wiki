@@ -2,15 +2,15 @@
 
 Emcee allows you to run iOS tests on multiple machines. "Emcee" means [master of ceremonies](https://www.synonym.com/synonyms/emcee).
 
-# How does it work?
+# How does it Work?
 
-Emcee starts a daemon on a dedicated machine, it behaves like a _shared queue server_, or simply _queue_. Queue then starts daemons on all worker machines, let's call them the _workers_.
+Emcee starts a _shared queue server_ daemon on a dedicated machine. Queue then starts daemons on all worker machines, let's call them the _workers_.
 
 Workers use REST API to talk to the queue. They fetch buckets, run tests and send back the test results.
 
-Queue clients are also Emcee processes, they schedule _jobs_ to execute (tests), poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build).
+You use Emcee client to schedule _jobs_ to execute tests, poll the queue for test results, and delete jobs when needed (e.g. when you cancel the build). Client will periodically print the state of your job and generate Junit report at the end.
 
-# How to start using Emcee
+# How to Start Using Emcee
 
 You will need:
 
