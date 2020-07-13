@@ -4,7 +4,7 @@ In order to enable Graphite events reporting, you must provide necessary setting
 
 # Events
 
-All events will be prefixed by a string from queue configuration. `reserved` values may be used in a future releases for additional information.
+All events will be prefixed by a string from [queue configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Run-Configuration#graphite). `reserved` values may be used in a future releases for additional information.
 
 ## Queue-side events
 
