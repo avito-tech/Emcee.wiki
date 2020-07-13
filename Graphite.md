@@ -1,6 +1,6 @@
 # Setting Up Graphite Analytics
 
-In order to enable Graphite events reporting, you must provide necessary settings, like socket and event name prefix, via [queue configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Run-Configuration).
+In order to enable Graphite events reporting, you must provide necessary settings, like socket and event name prefix, via [queue configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Run-Configuration#graphite).
 
 # Events
 
