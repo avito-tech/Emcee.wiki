@@ -4,6 +4,8 @@ This configuration is described by [QueueServerRunConfiguration.swift](https://g
 
 ## `analyticsConfiguration`
 
+### Graphite
+
 This is a JSON object. It configures analytics services that Emcee can use to report various events.
 
 To enable reporting to graphite, add `graphiteConfiguration` as below:
@@ -20,6 +22,8 @@ To enable reporting to graphite, add `graphiteConfiguration` as below:
 ```
 
 Replace `graphite.example.com:2111` with your graphite address and port, and set your own graphite metric prefix instead of `your.own.emcee.graphite.prefix`. Read more about Graphite events [here](https://github.com/avito-tech/Emcee/wiki/Graphite).
+
+### Sentry
 
 To enable reporting to Sentry, add `sentryConfiguration` as below:
 
