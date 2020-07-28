@@ -26,7 +26,6 @@ To run test invoke:
 
 ```shell
 $ Emcee runTestsOnRemoteQueue \ 
-      --emcee-version "900" \
       --job-id "YourJobId" \
       --queue-server-destination shared_queue_deployment_destinations.json \
       --queue-server-run-configuration-location http://example.com/queue_config.zip#config.json \
