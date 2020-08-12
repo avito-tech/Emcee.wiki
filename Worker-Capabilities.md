@@ -30,4 +30,6 @@ Another example - execute tests on workers without Xcode 11.4:
 }
 ```
 
+Xcode capability allows to perform Xcode migration and upgrade processes on your farm.
+
 Additional worker capabilities may be exposed later.
