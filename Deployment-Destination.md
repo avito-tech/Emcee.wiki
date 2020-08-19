@@ -1,4 +1,4 @@
-This model is defined by [DeploymentDestination.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/Models/DeploymentDestination.swift) source file.
+This model is defined by [DeploymentDestination.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/Deployer/DeploymentDestination.swift) source file.
 
 This model describes a machine that is capable of running Emcee and execute tests. It can be used to describe where to spawn Emcee worker process or where to start shared queue Emcee process.
 
