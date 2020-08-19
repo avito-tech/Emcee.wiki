@@ -1,4 +1,4 @@
-This configuration is described by [QueueServerRunConfiguration.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/LocalQueueServerRunner/QueueServerRunConfiguration.swift) source file. It defines how workers and queue operate.
+This configuration is described by [QueueServerConfiguration.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/LocalQueueServerRunner/QueueServerConfiguration.swift) source file. It defines how workers and queue operate.
 
 # Keys
 
@@ -51,6 +51,22 @@ If you don't want any analytics, provide an empty JSON object:
 
 `checkAgainTimeInterval` defines how often workers poll the queue for buckets to execute. Use a value of `30` seconds.
 
+## `queueServerDeploymentDestination`
+
+Defines where a queue should be looked for, or where it should be started in case if it needs to be started. 
+
+```json
+{
+    "queueServerDeploymentDestination": {
+        "host": "example.com",
+        "port": 22,
+        "username": "ssh login",
+        "password": "ssh password",
+        "remoteDeploymentPath": "/path/to/working/dir/"
+    }
+}
+```
+
 ## `workerDeploymentDestinations`
 
 This is an array of computers that will be used as Emcee workers. The computer that is running shared queue can also be Emcee worker.
@@ -59,59 +75,21 @@ Each element of this array describes how Emcee can reach the computer.
 
 This is an array of [Deployment Destination objects](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination).
 
-## `deploymentDestinationConfigurations`
+## `workerSpecificConfigurations`
 
-This is an array of [Destination Configuration objects](https://github.com/avito-tech/Emcee/wiki/Destination-Configuration). These objects describe the capabilities of each worker. Each worker must have its own destination configuration.
+This is map from worker id to [Worker Specific Configuration object](https://github.com/avito-tech/Emcee/wiki/Worker-Specific-Configuration).
+
+```json
+{
+    "workerSpecificConfigurations": {
+        "worker1": {"numberOfSimulators": 3},
+        "worker2": {"numberOfSimulators": 2},
+    }
+}
+```
 
 ## `queueServerTerminationPolicy`
 
 Defines when queue server will automatically terminate itself.
 
 Detailed explanation is given on [Queue Termination Policy page](https://github.com/avito-tech/Emcee/wiki/Queue-Termination-Policy).
-
-## `plugins`
-
-URLs to ZIP archive containing `emceeplugin` bundles. You can pass empty array (`[]`) if you don't want any plugins.
-
-Read more about [developing Emcee plugins](https://github.com/avito-tech/Emcee/wiki/Plugins).
-
-# Sample JSON Contents
-
-```json
-{
-    "analyticsConfiguration": {},
-    "plugins": [],
-    "checkAgainTimeInterval": 30,
-    "deploymentDestinationConfigurations": [
-        {
-            "destinationIdentifier": "test-runner01.example.com",
-            "numberOfSimulators": 3
-        },
-        {
-            "destinationIdentifier": "test-runner02.example.com",
-            "numberOfSimulators": 6
-        }
-    ],
-    "queueServerTerminationPolicy": {
-        "caseId": "afterBeingIdle",
-        "period": 3600
-    },
-    "workerDeploymentDestinations": [
-        {
-            "host": "test-runner01.example.com",
-            "password": "password",
-            "port": 22,
-            "remote_deployment_path": "/Users/USER/remote_ui_tests.noindex/",
-            "username": "USER"
-        },
-        {
-            "host": "test-runner02.example.com",
-            "password": "password",
-            "port": 22,
-            "remote_deployment_path": "/Users/USER/remote_ui_tests.noindex/",
-            "username": "USER"
-        }
-    ]
-}
-
-```
