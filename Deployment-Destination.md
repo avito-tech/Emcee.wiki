@@ -4,26 +4,26 @@ This model describes a machine that is capable of running Emcee and execute test
 
 # Fields
 
-## `identifier: String`, optional
+## `workerId: String`
 
-A string with a unique identifier of the machine. If this field is missing, hostname will be used as unique identifier. You will refer this field when configuring per-machine capabilities in queue server configuration (e.g. this machine can run 5 simulators max.)
+A string with a unique identifier of the machine. You will refer this field when configuring per-machine capabilities in queue server configuration (e.g. this machine can run 5 simulators max.)
 
-## `host: String`, required
+## `host: String`
 
 A hostname. Used by Emcee to connect to that host via SSH using port, login and password.
 
-## `port: Int`, required
+## `port: Int`
 
 Defines on what port Emcee should look for SSH daemon. Usual value is `22`.
 
-## `username: String`, required
+## `username: String`
 
 SSH username
 
-## `password: String`, required
+## `password: String`
 
 SSH password
 
-## `remoteDeploymentPath: String`, required
+## `remoteDeploymentPath: String`
 
 Defines *absolute* remote path. Emcee will use it to upload itself to this path. This path should be accessible by the `username`.
