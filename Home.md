@@ -26,9 +26,7 @@ To run test invoke:
 
 ```shell
 $ Emcee runTestsOnRemoteQueue \ 
-      --job-id "YourJobId" \
-      --queue-server-destination shared_queue_deployment_destinations.json \
-      --queue-server-run-configuration-location http://example.com/queue_config.zip#config.json \
+      --queue-server-configuration-location http://example.com/queue_config.zip#config.json \
       --test-arg-file /path/to/testargfile.json \
       --temp-folder /path/to/temp_folder
 ```
