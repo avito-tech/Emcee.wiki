@@ -23,22 +23,6 @@ To enable reporting to graphite, add `graphiteConfiguration` as below:
 
 Replace `graphite.example.com:2111` with your graphite address and port, and set your own graphite metric prefix instead of `your.own.emcee.graphite.prefix`. Read more about Graphite events [here](https://github.com/avito-tech/Emcee/wiki/Graphite).
 
-### Sentry
-
-To enable reporting to Sentry, add `sentryConfiguration` as below:
-
-```json
-{
-    "analyticsConfiguration": {
-        "sentryConfiguration": {
-            "dsn": "your_sentry_dsn"
-        }
-    }
-}
-```
-
-You will need to specify Sentry DSN instead of `your_sentry_dsn`.
-
 If you don't want any analytics, provide an empty JSON object:
 
 ```json
