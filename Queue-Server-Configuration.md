@@ -66,8 +66,8 @@ This is map from worker id to [Worker Specific Configuration object](https://git
 ```json
 {
     "workerSpecificConfigurations": {
-        "worker1": {"numberOfSimulators": 3},
-        "worker2": {"numberOfSimulators": 2},
+        "worker1.example.com": {"numberOfSimulators": 3},
+        "worker2.example.com": {"numberOfSimulators": 2},
     }
 }
 ```
