@@ -96,8 +96,8 @@ let plugin = try Plugin(eventBus: eventBus)
 
 // You can use Emcee logging by asking a logger from your new Plugin instance
 // Messages will be logger to ~/Library/Logs/ru.avito.emcee.logs/
-// let logger = plugin.logger
-// logger.info("Started plugin")
+let logger = plugin.logger
+logger.info("Started plugin")
 
 // Subscribe to the event bus by providing your instance of EventStream
 eventBus.add(stream: MyPluginListener())
