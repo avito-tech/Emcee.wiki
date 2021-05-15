@@ -2,7 +2,7 @@ This configuration is described by [QueueServerConfiguration.swift](https://gith
 
 # Keys
 
-## `analyticsConfiguration`
+## `globalAnalyticsConfiguration`
 
 ### Graphite
 
@@ -12,7 +12,7 @@ To enable reporting to graphite, add `graphiteConfiguration` as below:
 
 ```json
 {
-    "analyticsConfiguration": {
+    "globalAnalyticsConfiguration": {
         "graphiteConfiguration": {
             "socketAddress": "graphite.example.com:2111",
             "metricPrefix": "your.own.emcee.graphite.prefix"
