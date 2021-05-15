@@ -86,25 +86,25 @@ Since any plugin is a regular executable, you will need to provide `main.swift` 
 
 ```swift
 import EventBus
-import LoggingSetup
 import Plugin
-
-// Make use of Emcee logging
-// Logs will be written to a hosting machine 
-// at ~/Library/Logs/ru.avito.emcee.logs/Plugin/
-try LoggingSetup.setupLogging(stderrVerbosity: Verbosity.debug)
 
 // Create an event bus that will get the events from the Emcee
 let eventBus = EventBus()
 
+// Create a plugin
+let plugin = try Plugin(eventBus: eventBus)
+
+// You can use Emcee logging by asking a logger from your new Plugin instance
+// Messages will be logger to ~/Library/Logs/ru.avito.emcee.logs/
+// let logger = plugin.logger
+// logger.info("Started plugin")
+
 // Subscribe to the event bus by providing your instance of EventStream
 eventBus.add(stream: MyPluginListener())
 
-// Plugin class will stream all events into event bus
-let plugin = Plugin(eventBus: eventBus)
 plugin.streamPluginEvents()
 
-// Wait for plugin to finish:
+// Wait for plugin to finish
 plugin.join()
 ```
 
