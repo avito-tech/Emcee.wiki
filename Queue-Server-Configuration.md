@@ -23,6 +23,38 @@ To enable reporting to graphite, add `graphiteConfiguration` as below:
 
 Replace `graphite.example.com:2111` with your graphite address and port, and set your own graphite metric prefix instead of `your.own.emcee.graphite.prefix`. Read more about Graphite events [here](https://github.com/avito-tech/Emcee/wiki/Graphite).
 
+### Statsd
+
+Some metrics are logged into Kibana, but some metrics can only make sense when they are logged into Statsd. Configuration is very similar to Graphite though:
+
+```json
+{
+    "globalAnalyticsConfiguration": {
+        "statsdConfiguration": {
+            "socketAddress": "statsd.example.com:1234",
+            "metricPrefix": "your.own.emcee.graphite.prefix"
+        }
+    }
+}
+```
+
+### Kibana
+
+To enable reporting to graphite, add `kibanaConfiguration` as below:
+
+```json
+{
+    "globalAnalyticsConfiguration": {
+        "kibanaConfiguration": {
+            "endpoints": ["endpoint01.kibana.example.com", "endpoint02.kibana.example.com"],
+            "indexPattern": "your-index-pattern"
+        }
+    }
+}
+```
+
+### No Analytics - No Problems
+
 If you don't want any analytics, provide an empty JSON object:
 
 ```json
