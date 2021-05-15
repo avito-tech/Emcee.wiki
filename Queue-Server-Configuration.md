@@ -40,7 +40,7 @@ Some metrics are logged into Kibana, but some metrics can only make sense when t
 
 ### Kibana
 
-To enable reporting to graphite, add `kibanaConfiguration` as below:
+To enable logging to Kibana, add `kibanaConfiguration` as below:
 
 ```json
 {
