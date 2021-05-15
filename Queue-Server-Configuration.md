@@ -27,7 +27,7 @@ If you don't want any analytics, provide an empty JSON object:
 
 ```json
 {
-    "analyticsConfiguration": {}
+    "globalAnalyticsConfiguration": {}
 }
 ```
 
