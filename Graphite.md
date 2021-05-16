@@ -147,3 +147,7 @@ This metric indicates how many test cases (`XCTestCase` subclasses) were discove
 #### `[prefix].runtime_dump.test_count.<test_bundle_name>.<emcee_version>.reserved.reserved.reserved`
 
 This metric indicates how many tests (`test*` methods) were discovered in a `test_bundle_name` test bundle.
+
+#### Statsd: `[prefix].test.discovery.duration.<host>.<emcee_version>.<persistent_metrics_job_id>.<success|failure>.reserved.reserved.reserved`
+
+This statsd metric has a duration of test discovery process that has been performed on a `host` for a `persistent_metrics_job_id` job.
