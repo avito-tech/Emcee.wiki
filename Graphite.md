@@ -86,6 +86,10 @@ This event indicates a duration between when test `test_class_name/test_method_n
 
 This event indicates a duration of the given test after it has been executed on `worker_host`, and a general test result (`success`/`failure`/`lost`). 
 
+#### Statsd: `[prefix].test.duration.<host>.<emcee_version>.<persistent_metrics_job_id>.<result>.reserved.reserved.reserved.reserved`
+
+This statsd metric has a value of test duration. The test was a part of a job with `persistent_metrics_job_id`.
+
 #### `[prefix].test.started.<worker_host>.<test_class>.<test_method>.<emcee_version>.reserved.reserved`
 
 This event indicates that a given test started.
