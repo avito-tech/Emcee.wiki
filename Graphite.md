@@ -106,6 +106,14 @@ This metric indicates a time between a previous test finish and the next test st
 
 This metric is reported when Emcee attempts to run a set of tests using a test runner (`xcodebuild`), but the test runner does not execute any test. Emcee may terminate it because of timeouts, or test runner may silently exit. Anyway, the point is that there was an attempt to run some tests, but it was just a waste of time. The value for this metric is how much time has been wasted.
 
+### Job metrics
+
+#### Statsd: `[prefix].job.preparation.<queue_host>.<emcee_version>.<persistent_metrics_job_id>.<success|failure>.reserved.reserved.reserved.reserved.reserved`
+
+This statsd metric has a value of how long it took to prepare and schedule a job with `persistent_metrics_job_id` on the `queue_host`.
+
+Preparation is a process of performing a test discovery and scheduling tests on a remote queue.
+
 ### Simulator metrics
 
 #### `[prefix].simulator.allocation.duration.<worker_host>.<allocation_outcome>.<emcee_version>.reserved.reserved.reserved`
