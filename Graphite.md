@@ -114,6 +114,12 @@ This statsd metric has a value of how long it took to prepare and schedule a job
 
 Preparation is a process of performing a test discovery and scheduling tests on a remote queue.
 
+#### Statsd: `[prefix].job.duration.<queue_host>.<emcee_version>.<persistent_metrics_job_id>.reserved.reserved.reserved.reserved.reserved`
+
+This statsd metric has a value of how long it took to process a job with `persistent_metrics_job_id` on the queue `queue_host`.
+
+
+
 ### Simulator metrics
 
 #### `[prefix].simulator.allocation.duration.<worker_host>.<allocation_outcome>.<emcee_version>.reserved.reserved.reserved`
