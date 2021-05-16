@@ -72,6 +72,10 @@ This event happens when a queue running on `queue_host` and with `emcee_version`
 
 Metric represents a duration between enqueueing bucket to the queue and dequeueing it by a worker.
 
+#### Statsd: `[prefix].bucket.duration.<queue_host>.<emcee_version>.<persistent_metrics_job_id>.reserved.reserved.reserved.reserved.reserved`
+
+This statsd metric indicates a duration of processing a single bucket that was a part of a job with `persistent_metrics_job_id` on queue `queue_host`.
+
 ### Test metrics
 
 #### `[prefix].tests.time_to_start.<test_class_name>.<test_method_name>.<emcee_version>.<queue_host>.reserved.reserved`
