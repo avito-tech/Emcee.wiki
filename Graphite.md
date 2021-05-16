@@ -102,6 +102,10 @@ This event indicates a duration between when the last test in a bucket finishes 
 
 This metric indicates a time between a previous test finish and the next test start events. This value may indicate a possible overhead of test preparation or tear down.
 
+#### `[prefix].test.useless_runner_invocation.<host>.<emcee_version>.reserved.reserved.reserved.reserved`
+
+This metric is reported when Emcee attempts to run a set of tests using a test runner (`xcodebuild`), but the test runner does not execute any test. Emcee may terminate it because of timeouts, or test runner may silently exit. Anyway, the point is that there was an attempt to run some tests, but it was just a waste of time. The value for this metric is how much time has been wasted.
+
 ### Simulator metrics
 
 #### `[prefix].simulator.allocation.duration.<worker_host>.<allocation_outcome>.<emcee_version>.reserved.reserved.reserved`
