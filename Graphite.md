@@ -75,6 +75,7 @@ Metric represents a duration between enqueueing bucket to the queue and dequeuei
 #### Statsd: `[prefix].bucket.duration.<queue_host>.<emcee_version>.<persistent_metrics_job_id>.reserved.reserved.reserved.reserved.reserved`
 
 This statsd metric indicates a duration of processing a single bucket that was a part of a job with `persistent_metrics_job_id` on queue `queue_host`.
+Example: imagine we create a job to run some unit tests (`persistent_metrics_job_id` == `"unittests"`). This metric will be used to report durations for all buckets that were created for that job. 
 
 ### Test metrics
 
