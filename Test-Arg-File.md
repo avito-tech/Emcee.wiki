@@ -94,7 +94,7 @@ This object describes timeouts for each test in a job. The fields are:
 
 - `singleTestMaximumDuration` - maximum test duration in seconds. This is required field.
 
-- `testRunnerMaximumSilenceDuration` - maximum duration of silence of the runner process (`fbxctest`/`xcodebuild`) in seconds. For shorter tests (e.g. 5 minutes) you may set it equal to `singleTestMaximumDuration`, but if you have long running tests, you may want to set it to shorter amount. Thus, if runner process does not output anything to stdout/stderr, Emcee will fail the tests because of runner stall.
+- `testRunnerMaximumSilenceDuration` - maximum duration of silence of the runner process (`xcodebuild`) in seconds. For shorter tests (e.g. 5 minutes) you may set it equal to `singleTestMaximumDuration`, but if you have long running tests, you may want to set it to shorter amount. Thus, if runner process does not output anything to stdout/stderr, Emcee will fail the tests because of runner stall.
 
 ### `testType`
 
@@ -119,7 +119,8 @@ This field allows you to setup a flexible test plan, e.g. you can repeat tests i
 Describes a tool to control simulators (create, boot, delete, shutdown) and where simulators are created. Possible values are: 
 
 - `{"location": "insideUserLibrary", "tool": {"toolType": "simctl"}}` - tells Emcee to use `xcrun simctl` under `DEVELOPER_DIR`.
-- `{"location": "insideUserLibrary", "tool": {"toolType": "fbsimctl", "location": "http://example.com/fbsimctl.zip"}}` - tells Emcee to use provided `fbsimctl` binary.
+
+> *Note*: `fbsimctl` is not supported anymore.
 
 Emcee supports the following simulator location settings:
 
@@ -133,9 +134,7 @@ Describes a tool that allows Emcee to run tests on a booted simulator. Example v
 
 - `{"toolType": "xcodebuild"}` - use `xcodebuild` to run tests.
 
-- `{"toolType": "xcodebuild", "xctestJsonLocation": "URL"}` - use `xcodebuild` with a provided XCTest JSON shim to run tests.
-
-- `{"toolType": "fbxctest", "fbxctestLocation": "http://example.com/fbxctest.zip"}` - tells Emcee to use the provided `fbxctest` binary.
+> *Note*: `fbxctest` is not supported anymore.
 
 ### `simulatorOperationTimeouts`
 
@@ -154,7 +153,7 @@ Specifies simulator operation timeouts and controls automatic simulator shutdown
 }
 ```
 
-These timeouts will be applied to a corresponding calls to `fbsimctl`/`xcrun simctl`.
+These timeouts will be applied to a corresponding calls to `xcrun simctl`.
 
 ### `developerDir`
 
