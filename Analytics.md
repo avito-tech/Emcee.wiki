@@ -9,9 +9,7 @@ There is a detailed explanation about how analytics work, as well as what events
 If you don't want any analytics, provide an empty JSON object:
 
 ```json
-{
-    "globalAnalyticsConfiguration": {}
-}
+{}
 ```
 
 ### Graphite
