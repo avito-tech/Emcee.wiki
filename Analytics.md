@@ -60,6 +60,8 @@ To enable logging to Kibana, add `kibanaConfiguration` as below:
 
 ### Complete Example
 
+Below is an example of a global analytics configuration (defined via queue configuration), but it can be applied for job analytics configuration (defined via test arg file) by simply renaming `globalAnalyticsConfiguration` to `analyticsConfiguration`. 
+
 ```json
 {
     "globalAnalyticsConfiguration": {
