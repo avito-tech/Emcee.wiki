@@ -2,7 +2,7 @@ You can configure analytics for global events and also per-job events. Global co
 
 Refer to [Graphite](https://github.com/avito-tech/Emcee/wiki/Graphite) page to read more about events being sent.
 
-There is a detailed explanation about how analytics work, as well as what events being sent, in [Grown Logs Man release page](https://github.com/avito-tech/Emcee/releases/tag/12.0.0).
+There is a detailed explanation about how analytics work, as well as what events being sent, in [Emcee v12 "Grown Logs Man" release page](https://github.com/avito-tech/Emcee/releases/tag/12.0.0).
 
 ### No Analytics - No Problems
 
