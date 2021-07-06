@@ -20,10 +20,12 @@ Defines on what port Emcee should look for SSH daemon. Usual value is `22`.
 
 SSH username
 
-## `password: String`
+## `authentication: Object`
 
-SSH password
+- to use password auth: `{"authentication": {"password": "<YOUR PASS>"}}`
 
-## `remoteDeploymentPath: String`
+- to use private key file auth: `{"authentication": {"keyPath": "/local/path/to/key.file"}}`
 
-Defines *absolute* remote path. Emcee will use it to upload itself to this path. This path should be accessible by the `username`.
+## `remoteDeploymentPath: AbsolutePath`
+
+Defines *absolute* remote path. Emcee will use it to upload itself to this path. This path should be readable and writable by the `username`.
