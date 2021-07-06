@@ -18,11 +18,9 @@ To enable reporting to graphite, add `graphiteConfiguration` as below:
 
 ```json
 {
-    "globalAnalyticsConfiguration": {
-        "graphiteConfiguration": {
-            "socketAddress": "graphite.example.com:2111",
-            "metricPrefix": "your.own.emcee.graphite.prefix"
-        }
+    "graphiteConfiguration": {
+        "socketAddress": "graphite.example.com:2111",
+        "metricPrefix": "your.own.emcee.graphite.prefix"
     }
 }
 ```
@@ -35,11 +33,9 @@ Some metrics are logged into Kibana, but some metrics can only make sense when t
 
 ```json
 {
-    "globalAnalyticsConfiguration": {
-        "statsdConfiguration": {
-            "socketAddress": "statsd.example.com:1234",
-            "metricPrefix": "your.own.emcee.graphite.prefix"
-        }
+    "statsdConfiguration": {
+        "socketAddress": "statsd.example.com:1234",
+        "metricPrefix": "your.own.emcee.graphite.prefix"
     }
 }
 ```
@@ -50,11 +46,12 @@ To enable logging to Kibana, add `kibanaConfiguration` as below:
 
 ```json
 {
-    "globalAnalyticsConfiguration": {
-        "kibanaConfiguration": {
-            "endpoints": ["endpoint01.kibana.example.com", "endpoint02.kibana.example.com"],
-            "indexPattern": "your-index-pattern"
-        }
+    "kibanaConfiguration": {
+        "endpoints": [
+            "endpoint01.kibana.example.com",
+            "endpoint02.kibana.example.com"
+        ],
+        "indexPattern": "your-index-pattern"
     }
 }
 ```
