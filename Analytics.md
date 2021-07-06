@@ -57,3 +57,27 @@ To enable logging to Kibana, add `kibanaConfiguration` as below:
     }
 }
 ```
+
+### Complete Example
+
+```json
+{
+    "globalAnalyticsConfiguration": {
+        "kibanaConfiguration": {
+            "endpoints": [
+                "endpoint01.kibana.example.com",
+                "endpoint02.kibana.example.com"
+            ],
+            "indexPattern": "your-index-pattern"
+        },
+        "statsdConfiguration": {
+            "socketAddress": "statsd.example.com:1234",
+            "metricPrefix": "your.own.emcee.graphite.prefix"
+        },
+        "graphiteConfiguration": {
+            "socketAddress": "graphite.example.com:2111",
+            "metricPrefix": "your.own.emcee.graphite.prefix"
+        }
+    }
+}
+```
