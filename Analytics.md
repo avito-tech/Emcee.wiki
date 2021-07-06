@@ -1,5 +1,7 @@
 You can configure analytics for global events and also per-job events. Global configuration is set via queue configuration, and job configuration is set via test arg file.
 
+Refer to [Graphite](https://github.com/avito-tech/Emcee/wiki/Graphite) page to read more about events being sent.
+
 ### No Analytics - No Problems
 
 If you don't want any analytics, provide an empty JSON object:
