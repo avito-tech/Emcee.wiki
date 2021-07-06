@@ -9,8 +9,12 @@ JSON schema is defined by [TestArgFile.swift](https://github.com/avito-tech/Emce
 
 Root fields:
 
-- `priority: Int` - a priority of a job, an `Integer` number with range from `0` to `999`. Jobs (tests) with higher priority execute before the jobs with lower priority. 
+- `jobId: String` - a unique job id. You can safely use some UUID for this field. Re-using the same job id will accumulate test results of all invocations with the same job id.
+- `jobPriority: Int` - a priority of a job, an `Integer` number with range from `0` to `999`. Jobs (tests) with higher priority execute before the jobs with lower priority. This field is optional.
+- `jobGroupId: String` - a unique id of job group. This field is optional. You can logically group a set of `jobId`-s by assigning them the same `jobGroupId`. Grouping jobs allows to have a better control over the priority of job execution process.
+- `jobGroupPriority: Int` - a priority for this job group. Tests that are part of job group with higher job group priority will be executed before tests which are part of job group with lower job group priority. `jobPriority` controls the order of test execution **within** job group, and `jobGroupPriority` controls the order of test execution within the whole queue.
 - `testDestinationConfigurations: Array` - this is an array of objects that describe the outputs per test destination. More details below.
+- `analyticsConfiguration: Object` - defines an analytics configuration for this job.
 - `entries: Array` - a list of entries, each entry describes a set of tests to be executed. Usually you will have 1 or 2 entries: e.g. one for UI tests, and another one for unit tests.
 
 ## `entries`
