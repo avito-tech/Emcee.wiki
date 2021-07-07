@@ -56,24 +56,26 @@ class MyPluginListener: DefaultBusListener {
     override func runnerEvent(_ event: RunnerEvent) {
         switch event {
         case .willRun(let testEntries, let testContext):
-            // will be called when Emcee is preparing to run bucket with tests
-            break
-        case .didRun(let testEntryResults, let testContext):
-            // will be called when Emcee finish running a set of tests 
-            // and already has test results
+            // Will be called when Emcee is preparing to run a set of tests 
+            // from a single test bundle (bucket).
             break
         case .testStarted(let testEntry, let testContext):
-            // will be called when test has started
+            // will be called when a single test has started
             break
         case .testFinished(let testEntry, let succeeded, let testContext):
-            // will be called when test has finished
+            // will be called when a previously started test has finished
+            break
+        case .didRun(let testEntryResults, let testContext):
+            // Will be called when Emcee finish running a set of tests 
+            // and already has test results.
+            // This is a good place to process runner output (e.g. result bundle) if you need to.
             break
         }
     }
 
     override func tearDown() {
         // will be called before Emcee will terminate your plugin
-        // close your pipes here
+        // close your pipes here, free up resources, store data
     }
 }
 ```
