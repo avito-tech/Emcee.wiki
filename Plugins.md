@@ -80,7 +80,7 @@ class MyPluginListener: DefaultBusListener {
 }
 ```
 
-Plugin can take advantage from [`TestContext`](https://github.com/avito-tech/Emcee/blob/master/Sources/Models/TestContext.swift) object passed into most events - it describes the test environment.
+Plugin can take advantage from [`TestContext`](https://github.com/avito-tech/Emcee/blob/master/Sources/RunnerModels/TestContext.swift) object passed into most events - it describes the test environment.
 
 ## Wiring up the plugin
 
