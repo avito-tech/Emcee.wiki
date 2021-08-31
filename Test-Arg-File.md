@@ -114,7 +114,7 @@ This *array* defines a list of predicates that will define a list of tests to ru
 
 - `{"predicateType": "allDiscoveredTests"}` - this will run all tests in `xctest` bundle. Usually you'll want to use this kind of predicate. You just pass an array with this single object in it.
 
-- `{"predicateType": "testName", "singleTestName": "TestClassName/testMethod"}` - this will run a single test `TestClassName/testMethod`. You can pass **multiple objects** of this kind and tell Emcee a concrete list of tests to execute.
+- `{"predicateType": "singleTestName", "testName": "TestClassName/testMethod"}` - this will run a single test `TestClassName/testMethod`. You can pass **multiple objects** of this kind and tell Emcee a concrete list of tests to execute.
 
 This field allows you to setup a flexible test plan, e.g. you can repeat tests in it to make Emcee run a single test multiple times.
 
