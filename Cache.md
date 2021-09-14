@@ -12,4 +12,4 @@ Multiple instances of Emcee can have access to this shared file cache. This is c
 
 You can provide a local path to remote cache configuration JSON file for runtime dump via `--remote-cache-config` argument. When config is provided, Emcee will try to obtain cached runtime dump result from remote server and will store new results at this server.
 
-Content of JSON is defined by [configuration file](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeDumpRemoteCache/Models/RuntimeDumpRemoteCacheConfig.swift). Example of JSON File is [Here](https://github.com/avito-tech/Emcee/blob/master/Tests/RuntimeDumpTests/RuntimeDumpRemoteCacheConfigTests.swift).
+Content of JSON is defined by [configuration file](https://github.com/avito-tech/Emcee/blob/master/Sources/TestDiscovery/RuntimeDumpRemoteCache/Models/RuntimeDumpRemoteCacheConfig.swift). Example of JSON File is [Here](https://github.com/avito-tech/Emcee/blob/master/Tests/TestDiscoveryTests/RuntimeDumpRemoteCacheConfigTests.swift).
