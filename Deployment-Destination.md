@@ -24,7 +24,9 @@ SSH username
 
 - to use password auth: `{"authentication": {"password": "<YOUR PASS>"}}`
 
-- to use private key file auth: `{"authentication": {"keyPath": "/local/path/to/key.file"}}`
+- to use private key at arbitrary location: `{"authentication": {"keyPath": "/local/path/to/key.file"}}`
+
+- **v.15**: to use private key file inside user's `~/.ssh/`: `{"authentication": {"filename": "key.file"}}`
 
 ## `remoteDeploymentPath: AbsolutePath`
 
