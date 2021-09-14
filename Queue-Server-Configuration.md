@@ -10,19 +10,27 @@ This is an [analytics configuration object](https://github.com/avito-tech/Emcee/
 
 `checkAgainTimeInterval` defines how often workers poll the queue for buckets to execute. Use a value of `30` seconds.
 
-## `queueServerDeploymentDestination`
+## `queueServerDeploymentDestination` and `queueServerDeploymentDestinations`
 
 Defines where a queue should be looked for, or where it should be started in case if it needs to be started. 
 
+**Version 14 and below**: The key is called `queueServerDeploymentDestination` (singular). Emcee will first try to scan the provided destination in order to find a running queue there. If queue won't be located, it will try to start the new queue on that destination.
+
+**Version 15 and above:** The key is called `"queueServerDeploymentDestinations"` (plural). This is an array with [destinations](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination). Emcee will first try to scan all destinations in order to find a running queue there. If no running queue will be located, it will try to start the new queue on destinations in specified order.
+
+Example below is for v.15 and above.
+
 ```json
 {
-    "queueServerDeploymentDestination": {
-        "host": "example.com",
-        "port": 22,
-        "username": "ssh login",
-        "password": "ssh password",
-        "remoteDeploymentPath": "/path/to/working/dir/"
-    }
+    "queueServerDeploymentDestinations": [
+        {
+            "host": "example.com",
+            "port": 22,
+            "username": "ssh login",
+            "password": "ssh password",
+            "remoteDeploymentPath": "/path/to/working/dir/"
+        }
+    ]
 }
 ```
 
