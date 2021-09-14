@@ -1,6 +1,6 @@
 Emcee can configure simulator prior running your tests. 
 
-# `simulatorLocalizationSettings`
+## `simulatorLocalizationSettings`
 
 This object controls various language and keyboard settings.
 
@@ -13,12 +13,18 @@ This object controls various language and keyboard settings.
 - `didShowInternationalInfoAlert` bool: defines if international info alert will appear or not
 - `didShowContinuousPathIntroduction` bool: defines if a keyboard banner describing gesture based text input will appear or not
 
-# `watchdogSettings`
+## `watchdogSettings`
 
 This object controls iOS watchdog settings. Watchdog service monitors your app behavior and terminates it if it does not start in time (20 seconds by default).
 
 - `bundleIds` array of strings: array of bundle IDs which timeout should be overriden
 - `timeout` int: timeout value in seconds
+
+## `simulatorKeychainSettings`
+
+This object describes the settings to be applied to the keychain. This is optional field.
+
+- `rootCerts` array of URLs: these are the locations of the certificates which will be added to the trusted root store of the simulator keychain
 
 # Complete JSON Example
 
@@ -38,6 +44,11 @@ This object controls iOS watchdog settings. Watchdog service monitors your app b
         "watchdogSettings": {
             "bundleIds": ["sample.app"],
             "timeout": 42
+        },
+        "simulatorKeychainSettings": {
+            "rootCerts": [
+                "http://example.com/cert.zip#cert.pem"
+            ]
         }
     }
 }
