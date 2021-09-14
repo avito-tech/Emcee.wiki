@@ -3,8 +3,8 @@ Since Emcee runs across network, it must communicate with other machines. In ord
 Additionally, you should set computer names on each machine since Emcee uses `gethostname()` API to obtain local host name.
 
 ```
-sudo scutil --set HostName machine.example.com
-dscacheutil -flushcache
+$ sudo scutil --set HostName machine.example.com
+$ dscacheutil -flushcache
 ```
 
 You may need to reboot your machine after setting up these values.
