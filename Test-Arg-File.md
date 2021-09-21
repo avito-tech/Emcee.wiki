@@ -58,7 +58,7 @@ Below is a complete JSON for build artifacts that can be used to run UI tests:
 }
 ```
 
-Note that URLs to ZIP archive contain reference to the files in the archives. You can read more about this on [URL Handling page](https://github.com/avito-tech/Emcee/wiki/URL-Handling) page.
+*Important note about URLs:* any URL to any ZIP archive is expected to contain a reference to a file inside that archive. In fact, this URL is `ResourceLocation` entities. It is possible to append arbitrary HTTP headers as well, including for authentication. Please read more on [URL Handling](https://github.com/avito-tech/Emcee/wiki/URL-Handling) page.
 
 ### `environment`
 
@@ -205,6 +205,8 @@ This is an array of URLs to ZIP archives with `.emceeplugin` bundles. Emcee will
 ```
 
 If you don't have any plugins, just pass an empty array (`[]`).
+
+*Important note about URLs:* any URL to any ZIP archive is expected to contain a reference to a file inside that archive. In fact, this URL is `ResourceLocation` entities. It is possible to append arbitrary HTTP headers as well, including for authentication. Please read more on [URL Handling](https://github.com/avito-tech/Emcee/wiki/URL-Handling) page.
 
 # Test Arg File Example
 
