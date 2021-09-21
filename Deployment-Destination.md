@@ -24,9 +24,11 @@ SSH username
 
 - to use password auth: `{"authentication": {"password": "<YOUR PASS>"}}`
 
-- to use private key at arbitrary location: `{"authentication": {"keyPath": "/local/path/to/key.file"}}`
+- to use a key at arbitrary location: `{"authentication": {"keyPath": "/local/path/to/key"}}`
 
-- **Version 15 and later**: to use private key file inside user's `~/.ssh/`: `{"authentication": {"filename": "key.file"}}`
+  Note: you will need to have a public key available at `/local/path/to/key.pub` too. `libssh` will require its presence. If you won't have the public key next to the private key, Emcee is likely to stuck with message "Enter passphrase for ...".
+
+- **Version 15 and later**: to use a key file inside user's `~/.ssh/`: `{"authentication": {"filename": "key"}}`
 
 ## `remoteDeploymentPath: AbsolutePath`
 
