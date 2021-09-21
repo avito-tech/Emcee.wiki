@@ -22,7 +22,7 @@ If you want to perform logic test runtime dump, but it fails to dump, you may ne
 
 # What to Dump?
 
-Runtime dump entry point is expected to dump a list of [`RuntimeTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/RuntimeDump/RuntimeTestEntry.swift) objects, describing all available tests in test bundle.
+Runtime dump entry point is expected to dump a list of [`DiscoveredTestEntry`](https://github.com/avito-tech/Emcee/blob/master/Sources/TestDiscovery/Models/DiscoveredTestEntry.swift) objects, describing all available tests in test bundle.
 
 # Ready to Use Implementation
 
