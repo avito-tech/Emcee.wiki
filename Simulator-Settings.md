@@ -26,6 +26,8 @@ This object describes the settings to be applied to the keychain. This is option
 
 - `rootCerts` array of URLs: these are the locations of the certificates which will be added to the trusted root store of the simulator keychain
 
+*Important note about URLs:* any URL to any ZIP archive is expected to contain a reference to a file inside that archive. In fact, this URL is `ResourceLocation` entities. It is possible to append arbitrary HTTP headers as well, including for authentication. Please read more on [URL Handling](https://github.com/avito-tech/Emcee/wiki/URL-Handling) page.
+
 # Complete JSON Example
 
 ```json
