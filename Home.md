@@ -21,14 +21,9 @@ You will need:
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - [**Integrate Emcee with your test environment**](https://github.com/avito-tech/Emcee/wiki/Plugins): do things like record and store video, upload test results to your test management system, et cetera and et cetera. 
 
-To run test invoke:
+# Getting Started
 
-```shell
-$ Emcee runTestsOnRemoteQueue \ 
-      --queue-server-configuration-location http://example.com/queue_config.zip#config.json \
-      --test-arg-file /path/to/testargfile.json \
-      --temp-folder /path/to/temp_folder
-```
+Our community member prepared a nice guide on how to start using Emcee. Find it at [Getting Started](https://github.com/avito-tech/Emcee/wiki/Getting-Started) page.
 
 # Using CLI
 
