@@ -19,6 +19,14 @@ Below is a rough order of things to do to get started with Emcee.
 11. Write code to generate [`testargfile.json`](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File) for Emcee with all tests that you want to run
 12. Write code to run tests on Emcee using `Emcee runTestsOnRemoteQueue` command.
 
+## Collecting Test Run Results
+
+Please read about [using plugins](https://github.com/avito-tech/Emcee/wiki/Plugins). For example, the flow would be:
+
+- On each worker, after all tests from bucket finish, your plugin will upload results to a server (e.g. Allure)
+
+- After `Emcee runTestsOnRemoteQueue` exists, your server will have all results stored.
+
 # Credits
 
 Huge thanks to [EvgenyIv96](https://github.com/EvgenyIv96) for preparing this guide.
