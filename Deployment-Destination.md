@@ -4,13 +4,11 @@ This model describes a machine that is capable of running Emcee and execute test
 
 # Fields
 
-## `workerId: String`
-
-A string with a unique identifier of the machine. You will refer this field when configuring per-machine capabilities in queue server configuration (e.g. this machine can run 5 simulators max.)
-
 ## `host: String`
 
 A hostname. Used by Emcee to connect to that host via SSH using port, login and password.
+
+Emcee will also set `workerId` to be equal to the `host`. `workerId` entity is used throughout Emcee everywhere: in analytics, in worker-queue REST APIs, in reports, when configuring per-machine capabilities in queue server configuration (e.g. this machine can run 5 simulators max.)
 
 ## `port: Int`
 
