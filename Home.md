@@ -2,7 +2,7 @@
 
 Emcee allows you to run iOS tests on multiple machines. "Emcee" means [master of ceremonies](https://www.synonym.com/synonyms/emcee).
 
-# How does it work?
+# At a Glance
 
 Emcee starts a shared **queue server** daemon on a dedicated machine. Queue then starts **worker daemons** on all worker machines.
 
