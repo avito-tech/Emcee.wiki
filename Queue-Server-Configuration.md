@@ -44,7 +44,7 @@ This is an array of [Deployment Destination objects](https://github.com/avito-te
 
 ## `workerSpecificConfigurations`
 
-This is map from worker id to [Worker Specific Configuration object](https://github.com/avito-tech/Emcee/wiki/Worker-Specific-Configuration).
+This is map from host name to [Worker Specific Configuration object](https://github.com/avito-tech/Emcee/wiki/Worker-Specific-Configuration).
 
 ```json
 {
@@ -54,6 +54,8 @@ This is map from worker id to [Worker Specific Configuration object](https://git
     }
 }
 ```
+
+*Note:* currently `worker id` and `host name` are the same things.
 
 ## `queueServerTerminationPolicy`
 
