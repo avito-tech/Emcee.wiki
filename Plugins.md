@@ -24,7 +24,8 @@ This is a base module for implementing Emcee plugin. In your `Package.swift`, im
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/avito-tech/Emcee", .branch("master"))
+    // NOTE: it is better to use a fixed version instead of master branch
+    .package(url: "https://github.com/avito-tech/Emcee", .branch("master")),
 ]
 ```
 
