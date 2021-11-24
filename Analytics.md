@@ -31,7 +31,7 @@ Replace `graphite.example.com:2111` with your graphite address and port, and set
 
 ### Statsd
 
-Some metrics are logged into Kibana, but some metrics can only make sense when they are logged into Statsd. Configuration is very similar to Graphite though:
+Some metrics can only make sense when they are logged into Statsd due to its aggregation features. Configuration is very similar to Graphite though:
 
 ```json
 {
