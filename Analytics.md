@@ -77,7 +77,7 @@ Below is an example of a global analytics configuration (defined via queue confi
                 "endpoint01.kibana.example.com",
                 "endpoint02.kibana.example.com"
             ],
-            "indexPattern": "your-index-pattern"
+            "indexPattern": "ios-emcee-test-2021-03-09"
         },
         "statsdConfiguration": {
             "socketAddress": "statsd.example.com:1234",
