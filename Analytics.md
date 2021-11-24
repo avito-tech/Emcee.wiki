@@ -58,6 +58,13 @@ To enable logging to Kibana, add `kibanaConfiguration` as below:
 }
 ```
 
+`indexPattern` usually includes date. E.g., in Python you can generate it like so:
+
+```python
+# e.g. 'ios-emcee-test-2021-03-09',
+'ios-emcee-test-' + date.today().strftime('%Y-%m-%d'),
+```
+
 # Complete Example
 
 Below is an example of a global analytics configuration (defined via queue configuration), but it can be applied for job analytics configuration (defined via test arg file) by simply renaming `globalAnalyticsConfiguration` to `analyticsConfiguration`. 
