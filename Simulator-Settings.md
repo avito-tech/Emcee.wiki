@@ -42,7 +42,8 @@ This object describes the settings to be applied to the keychain. This is option
             "addingEmojiKeybordHandled": true,
             "enableKeyboardExpansion": true,
             "didShowInternationalInfoAlert": true,
-            "didShowContinuousPathIntroduction": true
+            "didShowContinuousPathIntroduction": true,
+            "didShowGestureKeyboardIntroduction": true
         },
         "watchdogSettings": {
             "bundleIds": ["sample.app"],
