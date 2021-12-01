@@ -72,15 +72,7 @@ How many times failed tests should be attempted to run **again**. Allows to deal
 
 ### `scheduleStrategy`
 
-Defines how array of tests will be split into buckets. Possible values:
-
-- `individual` - Emcee will create a single bucket for each test in job. Thus, if you want to run 5 tests, and you have 5 workers, each worker is likely to pick a single test.
-
-- `equallyDivided` - Emcee will split job into "number_of_workers" buckets. If you have 5 workers and your job has 200 tests, Emcee will create buckets with `200 / 5 = 40` tests in each. Thus, if tests are more or less the same, each worker will run similar amount of work.
-
-- `progressive` - Emcee will load-balance workers, allowing you to distribute work evenly across all workers and utilize all workers as much as possible. If you have 200 tests and 5 workers, Emcee will create buckets with variable test count in each bucket, and whenever worker becomes free, it will pick a next bucket with smaller number of tests in it. Thus, all workers are likely to finish their tests more or less around the same time.
-
-- `unsplit` - Emcee will create a single bucket for the whole job. Thus, a worker will receive the whole job.
+Defines how array of tests will be split into buckets. Please read more [here](https://github.com/avito-tech/Emcee/tree/master/Sources/ScheduleStrategy).
 
 ### `simulatorSettings`
 
