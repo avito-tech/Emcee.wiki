@@ -12,6 +12,7 @@ This object controls various language and keyboard settings.
 - `enableKeyboardExpansion` bool: defines if keyboard is available
 - `didShowInternationalInfoAlert` bool: defines if international info alert will appear or not
 - `didShowContinuousPathIntroduction` bool: defines if a keyboard banner describing gesture based text input will appear or not
+- `didShowGestureKeyboardIntroduction` bool: defines if a yet another keyboard banner describing gesture based text input will appear or not
 
 ## `watchdogSettings`
 
