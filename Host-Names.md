@@ -9,4 +9,4 @@ $ dscacheutil -flushcache
 
 You may need to reboot your machine after setting up these values.
 
-`gethostname()` is used to start Emcee plugins and point them back to Emcee worker instances, so they can communicate with each other.
+`gethostname()` is utilized to allow queue-to-worker communication, and to start Emcee plugins with pointing them back to owning Emcee worker instance, so they can communicate with each other.
