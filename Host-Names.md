@@ -9,4 +9,7 @@ $ dscacheutil -flushcache
 
 You may need to reboot your machine after setting up these values.
 
-`gethostname()` is utilized to allow queue-to-worker communication, and to start Emcee plugins with pointing them back to owning Emcee worker instance, so they can communicate with each other.
+`gethostname()` API call is utilized:
+
+- to setup queue-to-worker communication - queue uses worker's hostname to talk to it
+- to start Emcee plugins by worker. Worker will determine its hostname in order to point started plugins back to itself. It allows Emcee worker to communicate with plugins.
