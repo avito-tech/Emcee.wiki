@@ -10,7 +10,7 @@ This is an [analytics configuration object](https://github.com/avito-tech/Emcee/
 
 `checkAgainTimeInterval` defines how often workers poll the queue for buckets to execute. Use a value of `30` seconds.
 
-## `queueServerDeploymentDestination` and `queueServerDeploymentDestinations`
+## `queueServerDeploymentDestinations`
 
 Defines where a queue should be looked for, or where it should be started in case if it needs to be started. 
 
