@@ -3,6 +3,12 @@ Test Arg File is a JSON file that describes a test plan, or a job. You pass it v
 - perform a test discovery
 - schedule tests onto a shared queue
 
+You can generate a sample test arg file and modify to your needs:
+
+```shell
+$ Emcee initTestArgFile --output /path/to/testargfile.json
+```
+
 # Schema
 
 JSON schema is defined by [TestArgFile.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/TestArgFile/TestArgFile.swift) file. 
