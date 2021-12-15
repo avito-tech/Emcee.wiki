@@ -1,5 +1,11 @@
 This configuration is described by [QueueServerConfiguration.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/LocalQueueServerRunner/QueueServerConfiguration.swift) source file. It defines how workers and queue operate.
 
+You can generate sample queue configuration file and modify it up to your needs:
+
+```shell
+$ Emcee initQueueServerConfig --output /path/to/testargfile.json
+```
+
 # Keys
 
 ## `globalAnalyticsConfiguration`
