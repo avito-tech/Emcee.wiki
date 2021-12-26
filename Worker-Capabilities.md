@@ -58,9 +58,9 @@ These capabilities are available at Emcee version 15 and above.
 
 Emcee scans the contents of `/Library/Developer/CoreSimulator/Profiles/Runtimes/` for available `.simruntime` bundles. It exposes their bundle ids as capabilities. For example, if you have installed iOS 15 and tvOS 10.2 simulator runtimes, Emcee will expose the following capabilities:
 
-- `com.apple.CoreSimulator.SimRuntime.tvOS-10-2`
+- `com.apple.CoreSimulator.SimRuntime.tvOS-10-2` with value `"tvOS 10.2"`
 
-- `com.apple.CoreSimulator.SimRuntime.iOS-15-0`]]
+- `com.apple.CoreSimulator.SimRuntime.iOS-15-0` with value `"iOS 15.0"`
 
 You can use these capabilities to limit job execution to workers with required simruntimes installed.
 
