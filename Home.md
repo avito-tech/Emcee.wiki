@@ -15,15 +15,11 @@ You use Emcee client to schedule **jobs** to execute tests, poll the queue for t
 You will need:
 
 - **Computers**: It does not make sense to run tests on a single local machine using Emcee unless you are planning to scale. Emcee uses SSH to deploy itself on remote machines. [**Set host names**](https://github.com/avito-tech/Emcee/wiki/Host-Names) for your machines, or use LAN IP addresses when configuring Emcee.
-- [**HTTP server to store build artifacts**](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server): Emcee is a distributed system, multiple machines will require the same set of build artifacts to run tests locally, so there must be a way to store them in a shared place. You will need to upload your artifacts to your web server in ZIP archives, allowing Emcee workers to fetch them on demand. Only HTTP protocol is supported by now. Please read about [**URL Handling in Emcee**](https://github.com/avito-tech/Emcee/wiki/URL-Handling) to understand how Emcee accesses ZIP archives and how to authenticate if it is needed.
 - [**Build artifacts**](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts-and-Test-Types): you can generate ones using `xcodebuild build-for-testing`, `buck build` or using any other way
-- [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job, or a test plan
+- [**Test Arg File**](https://github.com/avito-tech/Emcee/wiki/Test-Arg-File): a JSON file that describes a job
 - [**Queue Server Configuration File**](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration): a JSON file that describes how queue and workers operate
 - [**Integrate Emcee with your test environment**](https://github.com/avito-tech/Emcee/wiki/Plugins): do things like record and store video, upload test results to your test management system, et cetera and et cetera. 
-
-# Getting Started
-
-Our community member prepared a nice guide on how to start using Emcee. Find it at [Getting Started](https://github.com/avito-tech/Emcee/wiki/Getting-Started) page.
+- Optional — [**HTTP server to store build artifacts**](https://github.com/avito-tech/Emcee/wiki/Organizing-HTTP-server): Emcee is a distributed system, multiple machines will require the same set of build artifacts to run tests locally, so there must be a way to store them in a shared place. You will need to upload your artifacts to your web server in ZIP archives, allowing Emcee workers to fetch them on demand. Only HTTP protocol is supported by now. Please read about [**URL Handling in Emcee**](https://github.com/avito-tech/Emcee/wiki/URL-Handling) to understand how Emcee accesses ZIP archives and how to authenticate if it is needed. Starting in version 16, Emcee has built-in HTTP server which should suit most of your needs.
 
 # Using CLI
 
@@ -33,10 +29,10 @@ To list all commands run:
 $ Emcee help
 ```
 
-To list all command arguments, run:
+The main command you'll need is `runTestsOnRemoteQueue`:
 
 ```shell
-$ Emcee help --command <command_name>
+$ Emcee runTestsOnRemoteQueue -h
 ```
 
 # Glossary
