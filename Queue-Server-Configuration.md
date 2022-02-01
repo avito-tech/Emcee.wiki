@@ -3,7 +3,7 @@ This configuration is described by [QueueServerConfiguration.swift](https://gith
 You can generate sample queue configuration file and modify it up to your needs:
 
 ```shell
-$ Emcee initQueueServerConfig --output /path/to/testargfile.json
+$ Emcee initQueueServerConfig --output /path/to/queue_config.json
 ```
 
 # Keys
