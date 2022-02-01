@@ -6,7 +6,11 @@ Emcee maintains file cache on each worker. It lives in `~/Library/Caches/ru.avit
 
 It is advisable to not mess with cache. The only operation you can perform with it is to nuke it entirely, but be sure all Emcee processes are killed, e.g. by running `pkill Emcee*`.
 
-Multiple instances of Emcee can have access to this shared file cache. This is controlled by a shared file lock on the whole cache. Thus, it is safe to update Emcee queue and workers as needed, they will not affect each other when using file cache.
+Multiple Emcee processes can have access to this shared file cache. This is controlled by a shared file lock on the whole cache. Thus, it is safe to update Emcee queue and workers as needed, they will not affect each other when using file cache.
+
+## Defining Cache Size
+
+You can specify cache size per each worker by specifying [worker configuration](https://github.com/avito-tech/Emcee/wiki/Worker-Specific-Configuration) in your [queue server configuration](https://github.com/avito-tech/Emcee/wiki/Queue-Server-Configuration).
 
 # Runtime Dump Cache
 
