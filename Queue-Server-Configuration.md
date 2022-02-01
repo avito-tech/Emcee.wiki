@@ -1,4 +1,4 @@
-This configuration is described by [QueueServerConfiguration.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/LocalQueueServerRunner/QueueServerConfiguration.swift) source file. It defines how workers and queue operate.
+This configuration is described by [QueueServerConfiguration.swift](https://github.com/avito-tech/Emcee/blob/master/Sources/QueueServerConfiguration/QueueServerConfiguration.swift) source file. It defines how workers and queue operate.
 
 You can generate sample queue configuration file and modify it up to your needs:
 
@@ -20,11 +20,7 @@ This is an [analytics configuration object](https://github.com/avito-tech/Emcee/
 
 Defines where a queue should be looked for, or where it should be started in case if it needs to be started. 
 
-**Version 14 and below**: The key is called `queueServerDeploymentDestination` (singular). Emcee will first try to scan the provided destination in order to find a running queue there. If queue won't be located, it will try to start the new queue on that destination.
-
-**Version 15 and above:** The key is called `"queueServerDeploymentDestinations"` (plural). This is an array with [destinations](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination). Emcee will first try to scan all destinations in order to find a running queue there. If no running queue will be located, it will try to start the new queue on destinations in specified order.
-
-Example below is for v.15 and above.
+This is an array with [destinations](https://github.com/avito-tech/Emcee/wiki/Deployment-Destination). Emcee will first try to scan all destinations in order to find a running queue there. If no running queue will be located, it will try to start the new queue on destinations in specified order.
 
 ```json
 {
@@ -55,7 +51,7 @@ This is map from host name to [Worker Specific Configuration object](https://git
 ```json
 {
     "workerSpecificConfigurations": {
-        "worker1.example.com": {"numberOfSimulators": 3},
+        "worker1.example.com": {"numberOfSimulators": 3, "maximumCacheSize": 0},
         "worker2.example.com": {"numberOfSimulators": 2},
     }
 }
@@ -68,3 +64,19 @@ This is map from host name to [Worker Specific Configuration object](https://git
 Defines when queue server will automatically terminate itself.
 
 Detailed explanation is given on [Queue Termination Policy page](https://github.com/avito-tech/Emcee/wiki/Queue-Termination-Policy).
+
+## `workerStartMode`
+
+Defines how workers are started:
+
+- `queueStartsItsWorkersOverSshAndLaunchd`: queue starts its workers automatically by using SSH and launchd. This is a default behavior.
+
+- `unknownWayOfStartingWorkers`: queue will not start workers, assuming something else will start them. 
+
+## `defaultWorkerConfiguration`
+
+A default worker configuration, kind of universal one. This is useful if you don't know how many workers are going to be started.
+
+## `useOnlyIPv4`
+
+What address should be used when determining addresses for communication channels between worker and queue. 
