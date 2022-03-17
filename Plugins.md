@@ -109,7 +109,8 @@ let eventBus = EventBus()
 let plugin = try Plugin(eventBus: eventBus)
 
 // You can use Emcee logging by asking a logger from your new Plugin instance
-// Messages will be logger to ~/Library/Logs/ru.avito.emcee.logs/
+// Messages will be logger to ~/Library/Logs/ru.avito.emcee.logs/.
+// Note: calls to `print()` or other logging systems aren't not captured.
 let logger = plugin.logger
 logger.info("Started plugin")
 
