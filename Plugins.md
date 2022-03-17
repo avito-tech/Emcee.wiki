@@ -49,12 +49,22 @@ Plugin will listen to Emcee event bus via `EventStream` instance. Emcee provides
 Example implementation of capturing commonly used events related to test execution flow.
 
 ```swift
+import EmceeLogging
 import EventBus
 import Models
 import Plugin
 
 class MyPluginListener: DefaultBusListener {
+    private let logger: ContextualLogger
+    init(logger: ContextualLogger) {
+        // You can use emcee logging system
+        self.logger = logger
+        super.init()
+    }
+
     override func runnerEvent(_ event: RunnerEvent) {
+        logger.trace("runnerEvent \(runnerEvent)")
+
         switch event {
         case .willRun(let testEntries, let testContext):
             // Will be called when Emcee is preparing to run a set of tests 
@@ -77,6 +87,7 @@ class MyPluginListener: DefaultBusListener {
     override func tearDown() {
         // will be called before Emcee will terminate your plugin
         // close your pipes here, free up resources, store data
+        logger.trace("Plugin tear down")
     }
 }
 ```
@@ -103,7 +114,11 @@ let logger = plugin.logger
 logger.info("Started plugin")
 
 // Subscribe to the event bus by providing your instance of EventStream
-eventBus.add(stream: MyPluginListener())
+eventBus.add(
+    stream: MyPluginListener(
+        logger: logger
+    )
+)
 
 plugin.streamPluginEvents()
 
