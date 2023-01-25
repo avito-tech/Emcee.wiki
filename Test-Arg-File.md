@@ -328,3 +328,5 @@ So, Emcee will organise its queue as follows:
 It means, even if workers will start executing `PR_2 Unit Tests`, if you schedule any tests into `PR_1` job group, these tests will begin executing earlier than any other tests that queue has in it.
 
 Also, it means that if at any moment of time you schedule tests with `High Priority Job Group RELEASE: e2e tests`, all current tests in the queue will be set aside, and workers will execute newly created `High Priority Job Group RELEASE` just because its priority is higher than one of `Job Group PR_1` and `Job Group PR_2`. 
+
+Also, when tests are being retried due to flakiness, they are put into their job (and job group). This means their priority automatically inherits expected one, allowing them to be executed sooner that other tests that might have been submitted to the queue after these flaky tests have began executing.
