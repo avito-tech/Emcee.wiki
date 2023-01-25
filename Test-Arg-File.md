@@ -275,3 +275,56 @@ If you don't have any plugins, just pass an empty array (`[]`).
 	"testDestinationConfigurations": []
 }
 ```
+
+## Job Grouping and Priorities
+
+Multiple jobs can be grouped into a logical job group by providing the same `jobGroup` value. Both `jobId`s and `jpbGroupId`s have `priority` field which controls how tests are performed in relation to each other.
+
+Prioritization of scheduled tests works as follows:
+
+- Tests among all job groups with higher priority executed first
+
+- Tests within jobs with higher priority are executed first among other jobs
+
+- If jobs or job group have the same priority, the earlier created ones have higher priority over later created ones
+
+### Case Study 
+
+Imagine you have 2 test runs on your pull requests:
+
+- Run Unit Tests
+
+- Run e2e Tests
+
+You use `Pull Request ID` as a `group id` when you schedule your tests.
+
+Now, suppose two PRs are opened around the same time, PR_1 and PR_2. 
+
+Let's suppose the following jobs are scheduled in the order shown below:
+
+- `PR_1` job group, `Unit Tests` job
+
+- `PR_2` job group, `Unit Tests` job
+
+- `PR_2` job group, `e2e Tests` job
+
+- `PR_1` job group, `e2e Tests` job
+
+Explanation:
+
+- `PR_1` job group will have priority over `PR_2` job group because it was created earlier
+
+- `Unit Tests` job within each job group will have priority over `e1e Tests` job because it was created earlier
+
+So, Emcee will organise its queue as follows:
+
+```
+[Job Group PR_1: All tests of job Unit Tests]
+[Job Group PR_1: All tests of job e2e Tests]
+[Job Group PR_2: All tests of job Unit Tests]
+[Job Group PR_2: All tests of job e2e Tests]
+```
+
+It means, even if workers will start executing `PR_2 Unit Tests`, if you schedule any tests into `PR_1` job group, these tests will begin executing earlier than any other tests that queue has in it.
+
+Also, it means that if at any moment of time you schedule tests with `High Priority Job Group RELEASE: e2e tests`, all current tests in the queue will be set aside, and workers will execute newly created `High Priority Job Group RELEASE` just because its priority is higher than one of `Job Group PR_1` and `Job Group PR_2`. 
