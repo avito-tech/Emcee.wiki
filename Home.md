@@ -1,6 +1,8 @@
 # What is Emcee?
 
-Emcee allows you to run iOS tests on multiple machines. "Emcee" means [master of ceremonies](https://www.synonym.com/synonyms/emcee).
+Emcee allows you to run iOS and Android tests on multiple machines. "Emcee" means [master of ceremonies](https://www.synonym.com/synonyms/emcee).
+
+Android documentation [available here](https://github.com/avito-tech/Emcee/wiki/Android-documentation).
 
 # At a Glance
 
