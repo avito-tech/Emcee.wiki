@@ -573,6 +573,52 @@ androidComponents {
 ./gradlew emceeTestDebug
 ```
 
+## Фильтрация тестов
+
+Для отправки в очередь только определенных тестов можно применить фильтрацию.
+
+Для этого нужно зарегистрировать группу фильтров, дать группе имя и указать нужные фильтры. Например:
+
+```kotlin
+import com.avito.emcee.client.internal.test_filter.TestFilter.AnnotationFilter
+import com.avito.emcee.client.internal.test_filter.TestFilter.ClassNameFilter
+
+emcee {
+    // ...
+    testsFilters {
+        registerFilterGroup(
+            name = "group1",
+            filters = listOf(
+                AnnotationFilter("FlakyTest"),
+                AnnotationFilter("LargeTest"),
+            )
+        )
+        registerFilterGroup(
+            name = "group2",
+            filters = listOf(
+                ClassNameFilter("TestClassName")
+            )
+        )
+    }
+}
+```
+
+Можно зарегистрировать сразу несколько групп фильтров, в которых можно комбинировать фильтры разного типа.
+
+Для применения фильтрации к команде отправки тестов в очередь добавляется аргумент с указанием имени группы:
+
+```bash
+./gradlew emceeTestDebug --filterGroupName group1
+```
+
+Доступные виды фильтров:
+
+| Фильтр            | Описание                                                               |
+|-------------------|------------------------------------------------------------------------|
+| AnnotationFilter  | Фильтр по имени аннотации тестов. Например, `Flaky` или `LargeTest`.   |
+| PackageNameFilter | Фильтр по имени пакета. Например, `com.example.specialtest`.           |
+| ClassNameFilter   | Фильтр по имени класса с тестами. Например, `ExampleInstrumentedTest`. |
+
 # Метрики и логи воркера (опционально)
 
 Метрики и логи опциональны. Если не планируете отправлять метрики и логи, то эту главу можно пропустить.
