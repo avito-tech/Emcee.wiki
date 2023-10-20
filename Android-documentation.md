@@ -27,13 +27,13 @@ docker network create emcee-network
 Скачиваем и запускаем контейнер с очередью и указываем сеть, в которой будет работать контейнер. Дополнительно указывается параметр `--publish` для маппинга порта хоста на порт контейнера и открытия внешнего доступа к контейнеру с очередью:
 
 ```bash
-docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:0.1
+docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:0.2
 ```
 
 Скачиваем и запускаем контейнер с воркером. Таких контейнеров может быть запущено несколько, для этого каждому контейнеру нужно задать своё имя:
 
 ```bash
-docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:0.1
+docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:0.2
 ```
 
 Скачиваем и запускаем контейнер с Artifactory.
@@ -60,13 +60,13 @@ version: "3.9"
 
 services:
   emcee-queue-service:
-    image: avitotech/emcee-queue:0.1
+    image: avitotech/emcee-queue:0.2
     container_name: emcee-queue-service
     ports:
       - 41000:41000
       
   queue-worker:
-    image: avitotech/emcee-worker:0.1
+    image: avitotech/emcee-worker:0.2
     env_file:
       - emcee-worker.env
     depends_on:
@@ -147,7 +147,7 @@ spec:
     spec:
       containers:
         - name: emcee-worker
-          image: avitotech/emcee-worker:0.1
+          image: avitotech/emcee-worker:0.2
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -194,7 +194,7 @@ spec:
     spec:
       containers:
         - name: emcee-queue
-          image: avitotech/emcee-queue:0.1
+          image: avitotech/emcee-queue:0.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 41000
@@ -348,7 +348,7 @@ minikube service emcee-artifactory-service --url
 ```bash
 docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \ 
 --name queue-worker1 \ 
---network emcee-network avitotech/emcee-worker:0.1
+--network emcee-network avitotech/emcee-worker:0.2
 ```
 
 Либо записать переменные окружения в файл `.env` и передать файл при старте контейнера:
@@ -356,7 +356,7 @@ docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \
 ```bash
 docker run -d --env-file ./.env \
 --name queue-worker1 \
---network emcee-network avitotech/emcee-worker:0.1
+--network emcee-network avitotech/emcee-worker:0.2
 ```
 
 Доступные переменные окружения для конфигурации указаны в таблице:
@@ -475,7 +475,7 @@ apply plugin: "com.avito.android.emcee"
 ```kotlin
 buildscript {
     dependencies {
-        classpath(files("libs/gradle-plugin-0.0.1-all.jar"))
+        classpath(files("libs/gradle-plugin-0.0.2-all.jar"))
     }
 }
 ```
@@ -500,7 +500,12 @@ plugins {
 | artifactory  | Настройки для Artifactory. <br/> Имеет вложенные свойства: user, password, baseUrl, repository. <br/> ```user``` имя пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```password``` пароль пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```baseUrl``` url адрес Artifactory, куда будут отправляться файлы. <br/>```repository``` репозиторий внутри Artifactory, нужно указать ```emcee-transport```.                                                            |
 | job          | Логическая единица работы для обработки очередью. Обычно один прогон тестов равняется одной job. <br/>Имеет вложенные свойства: id, groupId, priority, groupPriority. <br/> ```id``` id для job. Укажите пустое значение для автоматического создания или укажите свое значение вручную. <br/> ```groupId``` id для объединения jobs в группы. <br/> ```priority```  приоритет для job. Чем выше значение, тем выше приоритет выполняемой работы. Допустимые значения 0..999. <br/> ```groupPriority``` аналогично priority, только применяется для group. |
 | retries      | Количество попыток перезапустить неуспешный тест.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| loggerConfiguration | Конфигурация логгера для плагина. <br/> Имеет вложенные свойства: <br/> `logLevel` уровень логгирования. Доступны несколько вариантов: `verbose`, `debug`, `info`, `warning`, `critical`. <br/> `printStackTrace` определяет печатать ли `stackTrace`, варианты `true` или `false`.                                                                                                                                                                                                                                                                                                                                                                       |
 | devices      | Список с описанием устройств, на которых будут запускаться тесты. Требуется указать минимум один девайс. <br/> Доступные версии api: 24, 27, 29, 31. Все версии api имеют разрешение экрана 320x480 и 120dpi.                                                                                                                                                                                                                                                                                                                                              |
+| configurations      | Список конфигураций с указанием используемых таргетов, фильтров и др. Требуется указать хотя бы одну конфигурацию. Для каждой конфигурации создаётся отдельный gradle task                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| targets             | Список таргетов с указанием девайса и количества попыток (не используется)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| filters             | Список фильтров, доступных при создании конфигурации (не используется)  
+|
 
 Пример конфигурации плагина Emcee на Kotlin DSL:
 
@@ -532,6 +537,10 @@ emcee {
         priority.set(1)
     }
     retries.set(1)
+    loggerConfiguration {
+        logLevel.set("info")
+        printStackTrace.set(false)
+    }
     devices {
         addDevice(24, "default")
     }
