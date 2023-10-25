@@ -27,13 +27,13 @@ docker network create emcee-network
 Скачиваем и запускаем контейнер с очередью и указываем сеть, в которой будет работать контейнер. Дополнительно указывается параметр `--publish` для маппинга порта хоста на порт контейнера и открытия внешнего доступа к контейнеру с очередью:
 
 ```bash
-docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:0.2
+docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:19.0.0
 ```
 
 Скачиваем и запускаем контейнер с воркером. Таких контейнеров может быть запущено несколько, для этого каждому контейнеру нужно задать своё имя:
 
 ```bash
-docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:0.2
+docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:19.0.0
 ```
 
 Скачиваем и запускаем контейнер с Artifactory.
@@ -60,13 +60,13 @@ version: "3.9"
 
 services:
   emcee-queue-service:
-    image: avitotech/emcee-queue:0.2
+    image: avitotech/emcee-queue:19.0.0
     container_name: emcee-queue-service
     ports:
       - 41000:41000
       
   queue-worker:
-    image: avitotech/emcee-worker:0.2
+    image: avitotech/emcee-worker:19.0.0
     env_file:
       - emcee-worker.env
     depends_on:
@@ -147,7 +147,7 @@ spec:
     spec:
       containers:
         - name: emcee-worker
-          image: avitotech/emcee-worker:0.2
+          image: avitotech/emcee-worker:19.0.0
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -194,7 +194,7 @@ spec:
     spec:
       containers:
         - name: emcee-queue
-          image: avitotech/emcee-queue:0.2
+          image: avitotech/emcee-queue:19.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 41000
@@ -348,7 +348,7 @@ minikube service emcee-artifactory-service --url
 ```bash
 docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \ 
 --name queue-worker1 \ 
---network emcee-network avitotech/emcee-worker:0.2
+--network emcee-network avitotech/emcee-worker:19.0.0
 ```
 
 Либо записать переменные окружения в файл `.env` и передать файл при старте контейнера:
@@ -356,7 +356,7 @@ docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \
 ```bash
 docker run -d --env-file ./.env \
 --name queue-worker1 \
---network emcee-network avitotech/emcee-worker:0.2
+--network emcee-network avitotech/emcee-worker:19.0.0
 ```
 
 Доступные переменные окружения для конфигурации указаны в таблице:
