@@ -382,91 +382,9 @@ docker run -d --env-file ./.env \
 
 # Подключение и настройка Gradle плагина Emcee
 
-## Подключение с использованием plugins DSL
-
-Подключаем плагин в root build файле.
-
-Для Kotlin DSL:
-
-```kotlin
-plugins {
-    id("com.avito.android.emcee") version <LATEST_VERSION> apply false
-}
-
-repositories {
-    mavenCentral()
-}
-```
-
-Для Groovy DSL:
-
-```groovy
-plugins {
-    id "com.avito.android.emcee" version <LATEST_VERSION>
-}
-
-repositories {
-    mavenCentral()
-}
-```
-
-Далее в модуле Application применяем плагин.
-
-Для Kotlin DSL:
-
-```kotlin
-plugins {
-    id("com.android.application")
-    id("com.avito.android.emcee")
-}
-```
-
-Для Groovy DSL:
-
-```groovy
-apply plugin: "com.android.application"
-apply plugin: "com.avito.android.emcee"
-```
-
-## Подключение плагина через устаревший подход
-
-Если не используется plugins DSL, то можно использовать [устаревший способ подключения плагинов](https://docs.gradle.org/current/userguide/plugins.html#sec:old_plugin_application).
-
-Для Kotlin DSL:
-
-```kotlin
-buildscript {
-  repositories {
-    mavenCentral()
-  }
-  dependencies {
-    classpath("com.avito.android.emcee:<LATEST_VERSION>")
-  }
-}
-
-apply(plugin = "com.avito.android.emcee")
-```
-
-Для Groovy DSL:
-
-```groovy
-buildscript {
-  repositories {
-    mavenCentral()
-  }
-  dependencies {
-    classpath "com.avito.android.emcee:<LATEST_VERSION>"
-  }
-}
-
-apply plugin: "com.avito.android.emcee"
-```
-
 ## Ручное подключение файла плагина (временный способ)
 
-На случай, если плагина в mavenCentral() нет, то можно запросить jar файл у разработчиков.
-
-В таком случае в проект нужно добавить jar файл плагина.
+Сейчас мы распространяем Gradle плагин как jar файл. [Скачать можно здесь](https://disk.yandex.ru/d/6zfGFaAUpANtRA).
 
 Создайте директорию `libs` в корне проекта и положите туда jar файл.
 
