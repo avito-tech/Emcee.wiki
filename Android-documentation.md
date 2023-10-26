@@ -384,7 +384,7 @@ docker run -d --env-file ./.env \
 
 ## Ручное подключение файла плагина (временный способ)
 
-Сейчас мы распространяем Gradle плагин как jar файл. [Скачать можно здесь](https://disk.yandex.ru/d/6zfGFaAUpANtRA).
+Сейчас мы распространяем Gradle плагин как jar файл. Скачать можно [на странице с релизами](https://github.com/avito-tech/Emcee/releases) [или здесь](https://disk.yandex.ru/d/6zfGFaAUpANtRA).
 
 Создайте директорию `libs` в корне проекта и положите туда jar файл.
 
