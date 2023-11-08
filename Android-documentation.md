@@ -418,6 +418,7 @@ plugins {
 | artifactory  | Настройки для Artifactory. <br/> Имеет вложенные свойства: user, password, baseUrl, repository. <br/> ```user``` имя пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```password``` пароль пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```baseUrl``` url адрес Artifactory, куда будут отправляться файлы. <br/>```repository``` репозиторий внутри Artifactory, нужно указать ```emcee-transport```.                                                            |
 | job          | Логическая единица работы для обработки очередью. Обычно один прогон тестов равняется одной job. <br/>Имеет вложенные свойства: id, groupId, priority, groupPriority. <br/> ```id``` id для job. Укажите пустое значение для автоматического создания или укажите свое значение вручную. <br/> ```groupId``` id для объединения jobs в группы. <br/> ```priority```  приоритет для job. Чем выше значение, тем выше приоритет выполняемой работы. Допустимые значения 0..999. <br/> ```groupPriority``` аналогично priority, только применяется для group. |
 | retries      | Количество попыток перезапустить неуспешный тест.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| outputDir           | Директория для артефактов.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | loggerConfiguration | Конфигурация логгера для плагина. <br/> Имеет вложенные свойства: <br/> `logLevel` уровень логгирования. Доступны несколько вариантов: `verbose`, `debug`, `info`, `warning`, `critical`. <br/> `printStackTrace` определяет печатать ли `stackTrace`, варианты `true` или `false`.                                                                                                                                                                                                                                                                                                                                                                       |
 | devices      | Список с описанием устройств, на которых будут запускаться тесты. Требуется указать минимум один девайс. <br/> Доступные версии api: 24, 27, 29, 31. Все версии api имеют разрешение экрана 320x480 и 120dpi.                                                                                                                                                                                                                                                                                                                                              |
 | configurations      | Список конфигураций с указанием используемых таргетов, фильтров и др. Требуется указать хотя бы одну конфигурацию. Для каждой конфигурации создаётся отдельный gradle task                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -455,12 +456,18 @@ emcee {
         priority.set(1)
     }
     retries.set(1)
+    outputDir.set(project.layout.buildDirectory.dir("emcee"))
     loggerConfiguration {
         logLevel.set("info")
         printStackTrace.set(false)
     }
     devices {
         addDevice(24, "default")
+    }
+    configurations{
+        register("default"){
+            // leave this empty
+        }
     }
 }
 ```
