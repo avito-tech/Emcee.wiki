@@ -502,12 +502,12 @@ androidComponents {
 
 ## Отправка тестов в очередь Emcee
 
-После применения плагина будут созданы gradle задачи вида `emceeTest<BuildVariant>`. Например, `emceeTestDebug`.
+После применения плагина будут созданы gradle задачи вида `emceeTest<Configuration><BuildVariant>`. Например, `emceeTestDefaultDebug`.
 
 Для отправки тестов в очередь выполните команду, где вместо Debug может быть ваш build variant:
 
 ```bash
-./gradlew emceeTestDebug
+./gradlew emceeTestDefaultDebug
 ```
 
 ## Фильтрация тестов
