@@ -21,7 +21,7 @@ A more reliable but bit slower method of discovering tests. It uses native XCTes
 
 In order to work properly it requires installed Xcode and simulator runtime that you use to run tests against.
 
-`runtimeXCTest` mode uses EmceeTestsInspector binary that is provided as prebuild artifact in archive with emcee main binary. Be sure to keep it in the same directory as emcee binary on machines where you're going to run emcee client.
+`runtimeXCTest` mode uses EmceeTestsInspector binary that is provided as prebuilt artifact in archive with emcee main binary. Be sure to keep it in the same directory as emcee binary on machines where you're going to run emcee client.
 
 # Runtime Dump
 
