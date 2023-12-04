@@ -500,7 +500,9 @@ androidComponents {
 
 Это включит android тесты только для билд-варианта debug.
 
-## Отправка тестов в очередь Emcee
+# Запуск тестов в Emcee
+
+## Запуск тестов с помощью Gradle plugin
 
 После применения плагина будут созданы gradle задачи вида `emceeTest<Configuration><BuildVariant>`. Например, `emceeTestDefaultDebug`.
 
@@ -509,6 +511,46 @@ androidComponents {
 ```bash
 ./gradlew emceeTestDefaultDebug
 ```
+
+## Запуск тестов с помощью CLI
+
+Запустить тесты можно из командной строки с помощью [emcee.jar](https://github.com/avito-tech/Emcee/releases/latest):
+
+`java -jar emcee.jar run android.emceeplan --outdir result`
+
+, где
+
+`--outdir result` - директория, где будут расположены результаты тестов,
+
+`android.emceeplan` - конфигурация для запуска тестов, это YAML файл в формате ниже. Смысл параметров и их возможных значений есть [в таблице](https://github.com/avito-tech/Emcee/wiki/Android-documentation#%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0). Стандартные значения для опциональных параметров указаны в примере:
+
+
+```
+configuration: 
+  appApk: "/path/to/app-debug.apk"  # Required. Both absolute and relative paths are acceptable
+  testApk: "/path/to/app-debug-androidTest.apk"  # Required.
+  testRunnerClass: "androidx.test.runner.AndroidJUnitRunner"  # Required
+  devices: 
+  - sdkVersion: 31  # Required
+    deviceType: "default"  # Required
+  screenRecordConfiguration:  # Optional
+    videoRecordStrategy: record_none  # Optional
+  environment:  # Optional
+    key: value  # Optional
+  retries: 1  # Optional
+  testTimeout: 60  # Optional
+artifactory: 
+  user: "user"  # Required
+  password: ""  # Required
+  baseUrl: "https://artifactory.mydomain/"  # Required
+  repository: "no-backups"  # Required
+queue: 
+  baseUrl: "http://queue.mydomain:41000/"  # Required
+```
+
+Больше информаци можно найти:
+
+`java -jar emcee.jar run --help`
 
 ## Фильтрация тестов
 
