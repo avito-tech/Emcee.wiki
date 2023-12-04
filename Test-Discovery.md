@@ -13,6 +13,16 @@ to extract all symbols from the test bundle. Then Emcee will load `libswiftDeman
 
 There could be false positive and false negative results. This method does not provide any additional information about tests, except test class and method names. Good side: no source code modification is required.
 
+## `runtimeXCTest` test discovery mode
+
+_Availability: 20.0.0_
+
+A more reliable but bit slower method of discovering tests. It uses native XCTest framework and thus may find tests that get registered in runtime via overriding `+(NSArray*)testInvocations`. This mode is useful if you use test frameworks like Quick or Kiwi.
+
+In order to work properly it requires installed Xcode and simulator runtime that you use to run tests against.
+
+`runtimeXCTest` mode uses EmceeTestsInspector binary that is provided as prebuild artifact in archive with emcee main binary. Be sure to keep it in the same directory as emcee binary on machines where you're going to run emcee client.
+
 # Runtime Dump
 
 If you want to have a richer test discovery experience, you can annotate your tests and inject a runtime dump support. 
