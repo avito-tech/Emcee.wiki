@@ -488,7 +488,7 @@ emcee {
 
 ## Запуск тестов с помощью CLI
 
-Запустить тесты можно из командной строки с помощью [emcee.jar](https://github.com/avito-tech/Emcee/releases/latest):
+Запустить тесты можно из командной строки с помощью [emcee.jar](https://github.com/avito-tech/Emcee/releases/latest) (необходима java версии 11)
 
 `java -jar emcee.jar run android.emceeplan --outdir result`
 
