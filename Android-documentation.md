@@ -11,6 +11,7 @@
 - OS Linux, Docker, KVM, Kubernetes (optional)
 - для одного контейнера с воркером потребуется 4GB RAM, 1.15 CPU
 - развернутый [Artifactory](https://jfrog.com/artifactory/). Можно использовать свой или развернуть самостоятельно (будет описано в документации ниже)
+- свободное место на диске минимум 55Гб. Размер образов: воркер ~50Гб, очередь ~2.5Гб, Artifactory OSS ~2Гб
 
 # Запуск системы Emcee без Kubernetes
 
@@ -27,13 +28,13 @@ docker network create emcee-network
 Скачиваем и запускаем контейнер с очередью и указываем сеть, в которой будет работать контейнер. Дополнительно указывается параметр `--publish` для маппинга порта хоста на порт контейнера и открытия внешнего доступа к контейнеру с очередью:
 
 ```bash
-docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:19.0.0
+docker run --detach --rm --name emcee-queue-service --network emcee-network --publish 41000:41000 avitotech/emcee-queue:20.0.0
 ```
 
 Скачиваем и запускаем контейнер с воркером. Таких контейнеров может быть запущено несколько, для этого каждому контейнеру нужно задать своё имя:
 
 ```bash
-docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:19.0.0
+docker run --detach --rm --name queue-worker1 --network emcee-network --device /dev/kvm avitotech/emcee-worker:20.0.0
 ```
 
 Скачиваем и запускаем контейнер с Artifactory.
@@ -60,13 +61,13 @@ version: "3.9"
 
 services:
   emcee-queue-service:
-    image: avitotech/emcee-queue:19.0.0
+    image: avitotech/emcee-queue:20.0.0
     container_name: emcee-queue-service
     ports:
       - 41000:41000
       
   queue-worker:
-    image: avitotech/emcee-worker:19.0.0
+    image: avitotech/emcee-worker:20.0.0
     env_file:
       - emcee-worker.env
     depends_on:
@@ -147,7 +148,7 @@ spec:
     spec:
       containers:
         - name: emcee-worker
-          image: avitotech/emcee-worker:19.0.0
+          image: avitotech/emcee-worker:20.0.0
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -194,7 +195,7 @@ spec:
     spec:
       containers:
         - name: emcee-queue
-          image: avitotech/emcee-queue:19.0.0
+          image: avitotech/emcee-queue:20.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 41000
@@ -348,7 +349,7 @@ minikube service emcee-artifactory-service --url
 ```bash
 docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \ 
 --name queue-worker1 \ 
---network emcee-network avitotech/emcee-worker:19.0.0
+--network emcee-network avitotech/emcee-worker:20.0.0
 ```
 
 Либо записать переменные окружения в файл `.env` и передать файл при старте контейнера:
@@ -356,7 +357,7 @@ docker run -d --env EMCEE_WORKER_QUEUE_URL="http://localhost:41000" \
 ```bash
 docker run -d --env-file ./.env \
 --name queue-worker1 \
---network emcee-network avitotech/emcee-worker:19.0.0
+--network emcee-network avitotech/emcee-worker:20.0.0
 ```
 
 Доступные переменные окружения для конфигурации указаны в таблице:
@@ -384,7 +385,9 @@ docker run -d --env-file ./.env \
 
 ## Ручное подключение файла плагина (временный способ)
 
-Сейчас мы распространяем Gradle плагин как jar файл. Скачать можно [на странице с релизами](https://github.com/avito-tech/Emcee/releases) или  [здесь](https://disk.yandex.ru/d/6zfGFaAUpANtRA).
+На случай, если плагина в mavenCentral() нет, то можно запросить jar файл у разработчиков.
+
+В таком случае в проект нужно добавить jar файл плагина.
 
 Создайте директорию `libs` в корне проекта и положите туда jar файл.
 
@@ -393,7 +396,7 @@ docker run -d --env-file ./.env \
 ```kotlin
 buildscript {
     dependencies {
-        classpath(files("libs/gradle-plugin-0.0.2-all.jar"))
+        classpath(files("libs/gradle-plugin-0.0.3-all.jar"))
     }
 }
 ```
@@ -411,24 +414,22 @@ plugins {
 
 Плагин настраивается через свойства расширения плагина.
 
-| Свойство     | Описание                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| queueBaseUrl | Адрес очереди Emcee.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| testTimeout  | Максимальная длительность каждого теста в секундах.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| artifactory  | Настройки для Artifactory. <br/> Имеет вложенные свойства: user, password, baseUrl, repository. <br/> ```user``` имя пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```password``` пароль пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```baseUrl``` url адрес Artifactory, куда будут отправляться файлы. <br/>```repository``` репозиторий внутри Artifactory, нужно указать ```emcee-transport```. <br/> ```connectionTimeout```, ```readTimeout```, ```writeTimeout``` настройки HTTP клиента для Artifactory.                                                            |
-| job          | Логическая единица работы для обработки очередью. Обычно один прогон тестов равняется одной job. <br/>Имеет вложенные свойства: id, groupId, priority, groupPriority. <br/> ```id``` id для job. Укажите пустое значение для автоматического создания или укажите свое значение вручную. <br/> ```groupId``` id для объединения jobs в группы. <br/> ```priority```  приоритет для job. Чем выше значение, тем выше приоритет выполняемой работы. Допустимые значения 0..999. <br/> ```groupPriority``` аналогично priority, только применяется для group. |
-| retries      | Количество попыток перезапустить неуспешный тест.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| outputDir           | Директория для артефактов.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| loggerConfiguration | Конфигурация логгера для плагина. <br/> Имеет вложенные свойства: <br/> `logLevel` уровень логгирования. Доступны несколько вариантов: `verbose`, `debug`, `info`, `warning`, `critical`. <br/> `printStackTrace` определяет печатать ли `stackTrace`, варианты `true` или `false`.                                                                                                                                                                                                                                                                                                                                                                       |
-| devices      | Список с описанием устройств, на которых будут запускаться тесты. Требуется указать минимум один девайс. <br/> Доступные версии api: 24, 27, 29, 31. Все версии api имеют разрешение экрана 320x480 и 120dpi.                                                                                                                                                                                                                                                                                                                                              |
-| configurations      | Список конфигураций с указанием используемых таргетов, фильтров и др. Требуется указать хотя бы одну конфигурацию. Для каждой конфигурации создаётся отдельный gradle task                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| targets             | Список таргетов с указанием девайса и количества попыток (не используется)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| filters             | Список фильтров, доступных при создании конфигурации (не используется)  
-|
+| Свойство                  | Описание                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| queueBaseUrl              | Адрес очереди Emcee.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| testTimeout               | Максимальная длительность каждого теста в секундах.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| artifactory               | Настройки для Artifactory. <br/> Имеет вложенные свойства: user, password, baseUrl, repository, connectionTimeout, readTimeout, writeTimeout. <br/> ```user``` имя пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```password``` пароль пользователя Artifactory. Если авторизация выключена, то поле можно оставить пустым. <br/> ```baseUrl``` url адрес Artifactory, куда будут отправляться файлы. <br/>```repository``` репозиторий внутри Artifactory. <br/> ```connectionTimeout```, ```readTimeout```, ```writeTimeout``` настройки HTTP клиента для Artifactory. |
+| job                       | Логическая единица работы для обработки очередью. Обычно один прогон тестов равняется одной job. <br/>Имеет вложенные свойства: id, groupId, priority, groupPriority. <br/> ```id``` id для job. Укажите пустое значение для автоматического создания или укажите свое значение вручную. <br/> ```groupId``` id для объединения jobs в группы. <br/> ```priority```  приоритет для job. Чем выше значение, тем выше приоритет выполняемой работы. Допустимые значения 0..999. <br/> ```groupPriority``` аналогично priority, только применяется для group.                                                            |
+| retries                   | Количество попыток перезапустить неуспешный тест.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| loggerConfiguration       | Конфигурация логгера для плагина. <br/> Имеет вложенные свойства: <br/> `logLevel` уровень логгирования. Доступны несколько вариантов: `verbose`, `debug`, `info`, `warning`, `critical`. <br/> `printStackTrace` определяет печатать ли `stackTrace`, варианты `true` или `false`.                                                                                                                                                                                                                                                                                                                                   |
+| screenRecordConfiguration | (Доступно с версии Emcee 20.0.0) Конфигурация записи экрана при запусках тестов. Доступна настройка записи видео через вложенное свойство `videoRecordStrategy` и стратегии записи экрана `ScreenRecordStrategy.RECORD_ALL, RECORD_NONE, RECORD_ON_FAIL`.                                                                                                                                                                                                                                                                                                                                                             |
+| devices                   | Список с описанием устройств, на которых будут запускаться тесты. Требуется указать минимум один девайс. <br/> Доступные версии api: 24, 27, 29, 31. Все версии api имеют разрешение экрана 320x480 и 120dpi.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| configurations            | Список конфигураций для внутренней работы плагина. Требуется указать хотя бы одну конфигурацию. Для каждой конфигурации создаётся отдельный gradle task.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 Пример конфигурации плагина Emcee на Kotlin DSL:
 
 ```kotlin
+import com.avito.emcee.client.ScreenRecordStrategy
 import java.time.Duration
 
 plugins {
@@ -459,46 +460,21 @@ emcee {
         priority.set(1)
     }
     retries.set(1)
-    outputDir.set(project.layout.buildDirectory.dir("emcee"))
     loggerConfiguration {
         logLevel.set("info")
         printStackTrace.set(false)
     }
+    screenRecordConfiguration {
+        videoRecordStrategy.set(ScreenRecordStrategy.RECORD_ON_FAIL)
+    }
     devices {
         addDevice(24, "default")
     }
-    configurations{
-        register("default"){
-            // leave this empty
-        }
+    configurations {
+        register("default")
     }
 }
 ```
-
-## Дополнительный блок с конфигурацей для работы плагина
-
-В текущей реализации потребуется дополнительная конфигурация плагина.
-
-Нужно добавить в build.gradle.kts модуля Application блок с кодом:
-
-```kotlin
-android {
-	//...
-}
-
-androidComponents {
-    beforeVariants {
-        if (it.name == "debug") {
-            it.enableUnitTest = true
-            it.enableAndroidTest = true
-        } else {
-            it.enable = false
-        }
-    }
-}
-```
-
-Это включит android тесты только для билд-варианта debug.
 
 # Запуск тестов в Emcee
 
@@ -548,7 +524,7 @@ queue:
   baseUrl: "http://queue.mydomain:41000/"  # Required
 ```
 
-Больше информаци можно найти:
+Больше информации можно найти:
 
 `java -jar emcee.jar run --help`
 
@@ -608,7 +584,7 @@ emcee {
 
 Перед получением метрик и логов необходимо самостоятельно настроить Graphite и Kibana.
 
-Для включения метрик и логов передайте параметры в переменные окружения (см. главу Конфигурация воркера).
+Для включения метрик и логов передайте параметры в переменные окружения (см. главу [Конфигурация воркера](#конфигурация-воркера)).
 
 Для включения метрик Graphite используйте переменные окружения:
 
@@ -626,7 +602,7 @@ emcee {
 
 ## Какие метрики и логи отправляет воркер
 
-Воркер отправляет информацию о состоянии системы и шагах выполнения работы. Детализация логов зависит от заданного уровня логгирования (см. главу Конфигурация воркера).
+Воркер отправляет информацию о состоянии системы и шагах выполнения работы. Детализация логов зависит от заданного уровня логгирования (см. главу [Конфигурация воркера](#конфигурация-воркера)).
 
 Список отправляемых воркером метрик:
 
@@ -644,7 +620,7 @@ Artifactory может быть уже существующий или новы�
 
 Для настройки нужно:
 
-- создать новый репозиторий с типом Generic и с именем emcee-transport
+- создать новый репозиторий с типом Generic и с именем на ваш выбор. Важно чтобы в поле `repository` при настройке Emcee был указан этот репозиторий (см. главу [Настройка плагина](#настройка-плагина)). В нем потом будет создана папка `emcee-transport` для работы Emcee
 - создать нового пользователя с правами на запись и удаление, или использовать существующего пользователя, или включить анонимный доступ в настройках
 
 Новый репозиторий можно создать в панели Administration - Repositories - Add repository - Local repository
@@ -657,7 +633,11 @@ Emcee умеет загружать артефакты прогона при у�
 
 Файлы будут загружены в директорию ```emcee_artifacts``` в директории проекта. По каждому прогону будет создана директория с именем jobId.
 
-Сейчас поддерживается загрузка файлов с логами и файлов Allure (если он присутствует в самих тестах).
+Сейчас поддерживается загрузка:
+
+- файлов с логами logcat
+- видео с записью экрана (если включено в настройках, см. главу [Настройка плагина](#настройка-плагина))
+- файлов Allure (если он присутствует в самих тестах)
 
 Поиск файлов Allure выполняется автоматически из стандартных директорий, указанных в документации [Allure Kotlin](https://github.com/allure-framework/allure-kotlin).
 
