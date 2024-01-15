@@ -90,3 +90,10 @@ Below is an example of a global analytics configuration (defined via queue confi
     }
 }
 ```
+
+# Grafana Dashboard Example
+
+[Here](https://snapshots.raintank.io/dashboard/snapshot/SD4UVCHX46EmtotSTtDRjYRnkFKgw2tV?orgId=2) you can find interactive Grafana dashboard example with Queue metrics.
+
+Also you can import this example by [by json file](https://github.com/avito-tech/Emcee/blob/master/Resources/iOS/emcee_queue%20status_metrics_dashboard_example.json). Note that `graphiteConfiguration.metricPrefix` here is `apps.mobile.metrics.awesomeapp`.
+
