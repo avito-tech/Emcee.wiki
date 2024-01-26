@@ -1,6 +1,6 @@
 # Важно, миграция документации
 
-Начиная с версии Emcee 20.1.0 документация по Android переехала на [новую платформу](https://docs.emcee.cloud/android/intro/).
+Начиная с версии Emcee 20.1.0 документация по Android переехала на [новую платформу](https://docs.emcee.cloud/on-premise/android/intro/).
 
 # Intro
 
