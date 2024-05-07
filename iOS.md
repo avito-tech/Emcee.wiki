@@ -100,7 +100,7 @@ derivedData/Build/Products/Debug-iphonesimulator
 Now that the machines are ready, and the project is built, download Emcee on the same machine where you built the project by running:
 
 ```sh
-curl -L https://github.com/avito-tech/Emcee/releases/download/18.0.0/emceeFree.artifact.zip -o emceeFree.artifact.zip && unzip emceeFree.artifact.zip emceeFree && xattr -c emceeFree && xattr -c EmceeTestsInspector
+curl -L https://github.com/avito-tech/Emcee/releases/download/20.2.0/emceeFree.artifact.zip -o emceeFree.artifact.zip && unzip emceeFree.artifact.zip emceeFree && xattr -c emceeFree && xattr -c EmceeTestsInspector
 ```
 
 With Emcee installed it is finally time to run the tests. The sample project includes [3 test types](https://github.com/avito-tech/Emcee/wiki/Build-Artifacts-and-Test-Types):
